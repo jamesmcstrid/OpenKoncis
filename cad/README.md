@@ -29,6 +29,7 @@ Alla delar skrivs ut i PETG utan stöd. Vikt och tid är grova uppskattningar f�
 |---|---|---|---|---|---|
 | `fit_test.scad` | Provbit (fyra små bitar) | 1 | som i filen, platt | `fit_test.stl` | 9 g, 35 min |
 | `fit_test.scad` | Bara stolpringen ur provbiten | 1 | platt | `fit_post_ring.stl` | 1 g, 5 min |
+| `fit_test.scad` | Bara kantmallen ur provbiten | 1 | platt, med brätte | `fit_rim_gauge.stl` | 3 g, 15 min |
 | `post_mount.scad` | Stolpfot | 2 | tungan mot skrivbordet | `post_mount.stl` | 75 g, 5 h styck |
 | `lamp_bracket.scad` | Lampfäste med bländskydd | 2 | bländskyddets översida mot skrivbordet | `lamp_bracket.stl` | 38 g, 2,5 h styck |
 | `lid.scad` | Lock med sarg, vänster halva | 1 | översidan mot skrivbordet | `lid_left.stl` | 145 g, 9 h |
@@ -101,7 +102,7 @@ Vill du hellre ha en rundstav i trä: sätt `post_type = "dowel"` och fyll i sta
 
 ## Provpassning
 
-Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du bara prova det mest osäkra, välj `fit_part = "gauge"` i `fit_test.scad`, den biten tar 10 till 15 minuter. Kantmallen, lockhörnet och krukringen är likadana för gardinskena och rundstav. Har du redan skrivit ut provbiten för rundstav behöver du bara skriva ut `fit_post_ring.stl`.
+Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du bara prova det mest osäkra, skriv ut `fit_rim_gauge.stl`. Den tar ungefär 15 minuter. Kantmallen är smal och släpper lätt från skrivbordet, så använd ett brätte (brim) på 5 mm. Kantmallen, lockhörnet och krukringen är likadana för gardinskena och rundstav. Har du redan skrivit ut provbiten för rundstav behöver du bara skriva ut `fit_post_ring.stl`.
 
 ![Provbit](img/fit_test.png)
 

@@ -24,6 +24,8 @@ fit_part = "all"; // [all:Alla fyra, gauge:Kantmall, post:Stolpring, corner:Lock
 /* [Hidden] */
 is_main_part = false;
 fit_gauge_t = 3;
+// Pelarens bredd i kantmallen. Bred nog för att fästa mot skrivbordet.
+fit_gauge_pillar = 12;
 
 // 1. Kantmall. Ligger platt på skrivbordet, används stående: tungan
 // in under formen mitt på kortsidan, läppen in under kantens ombockning.
@@ -32,7 +34,7 @@ module fit_rim_gauge() {
     x_pan_bottom = x_rim - (pan_body_l/2 - pan_bottom_half_l);
     x_in = x_pan_bottom - 10;
     x_tube = -post_tube_hx;         // rörets yta mot formen
-    x_back = x_tube + 6;
+    x_back = x_tube + fit_gauge_pillar;
     grip_top = min(post_h, rim_top_z + 8);
     translate([-x_in, 0, 0]) linear_extrude(fit_gauge_t) {
         // Tunga
@@ -85,7 +87,7 @@ module fit_pot_ring() {
     }
 }
 
-gauge_w = 16 + (pan_body_l/2 - pan_bottom_half_l) + max(handle_clearance, post_gap);
+gauge_w = 10 + fit_gauge_pillar + (pan_body_l/2 - pan_bottom_half_l) + max(handle_clearance, post_gap);
 ring_c = [gauge_w + 8 + pot_hole_d/2 + 3, pot_hole_d/2 + 3];
 
 if (fit_part == "gauge") fit_rim_gauge();
