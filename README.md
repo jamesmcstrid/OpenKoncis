@@ -8,20 +8,21 @@ Projektet är öppet: koden, kopplingsschemat och CAD-filerna får du använda, 
 
 ![Översikt över OpenKoncis](cad/img/assembly.png)
 
-> **Status: version 0.1.** Firmware och Home Assistant-delarna är färdiga och testade i programvara. Hårdvaran är ännu inte byggd. De utskrivna delarna är ritade efter en uppmätt form. Provbitarna är utskrivna och provade mot formen och stolpen, de stora delarna är inte utskrivna än. Se [Vad som är testat](#vad-som-är-testat).
+> **Status: version 0.1.** Firmware och Home Assistant-delarna är färdiga och testade i programvara. Hårdvaran är ännu inte byggd. De utskrivna delarna är ritade efter en uppmätt form. Provbitarna är utskrivna och provade mot formen och stolpen, de stora delarna är inte utskrivna än. Lampan med lampskena, glidfästen och skal är ny och inte provad. Se [Vad som är testat](#vad-som-är-testat).
 
 ## Vad den gör
 
-- **Växtlampa med dimmer.** En LED-lampa på 5 V dimras steglöst och flimmerfritt.
+- **Växtlampa med dimmer.** LED-remsor för odling på 12 V dimras steglöst och flimmerfritt.
 - **Ljusschema.** Tänds och släcks vid tider du väljer, med soluppgång och solnedgång på till exempel 15 minuter.
 - **Tre odlingslägen.** *Normal* för full tillväxt, *Slow Mode* med svagare ljus och kortare dag när örterna växer för fort eller du reser bort, och *Av*.
 - **Självbevattning.** Insatserna hänger i locket ned i vattentanken, och vekar suger upp vatten till dem.
 - **Utbytbara insatser.** Varje lockhalva har en öppning för två smala tråg eller en rund kruka. Insatserna lyfts rakt upp och går att byta fritt.
 - **Formen syns inte.** Locket har en sarg med rundad kant som hänger ner runt ugnsformen och stolpfötterna.
-- **Stolpar av en gardinskena.** Lampan sitter på två bitar av en gardinskena i aluminium från IKEA, och sladden ligger gömd i skenans kanal.
+- **Stolpar och lampa av en gardinskena.** Två bitar av en gardinskena i aluminium från IKEA blir stolpar. En tredje bit bär LED-remsorna och kyler dem. Ett utskrivet skal döljer lampan, och sladden ligger gömd i stolpens kanal.
+- **Ställbar lamphöjd.** Lampan glider på stolparna och låses med två skruvar, från ungefär 16 till 33 cm över locket.
 - **Vattenlarm.** En flottör känner av nivån. Mobilen får en notis när det är dags att fylla på, med daglig påminnelse och tysta timmar på natten.
 - **Tål avbrott.** Är Home Assistant eller WiFi nere behåller lampan sitt läge, och schemat rättar till den när kontakten är tillbaka. Efter ett strömavbrott återgår lampan till det den gjorde.
-- **Lätt att bygga.** En lödpunkt, vanliga delar, och utskrifter utan stödmaterial på en skrivare med 220 × 220 mm byggyta.
+- **Lätt att bygga.** Vanliga delar, ett tiotal lödpunkter och utskrifter utan stödmaterial på en skrivare med 220 × 220 mm byggyta.
 
 ## Så hänger det ihop
 
@@ -69,7 +70,7 @@ Räkna med en helg: utskrifterna tar längst tid, resten går på ett par timmar
 
 ### 1. Skaffa delarna
 
-Allt står i [inköpslistan](docs/BOM.md), med vad du ska leta efter och ungefärliga priser. Läs avsnittet om att välja lampa innan du beställer.
+Allt står i [inköpslistan](docs/BOM.md), med vad du ska leta efter och ungefärliga priser. Läs avsnittet om att välja LED-remsa innan du beställer.
 
 ### 2. Skriv ut delarna
 
@@ -161,7 +162,7 @@ Paketet lägger till hjälparna för tiderna (`input_datetime.openkoncis_…`), 
 | Pushnotisen | Inte testad. Den kräver en riktig mobil med Home Assistant-appen. |
 | Dashboard-kortet | Inte provat i ett riktigt gränssnitt. Det använder bara standardkort. |
 | Kopplingen | Framtagen från datablad och säljarnas uppgifter. Inte byggd än. |
-| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel. Provbitarna är utskrivna och provade: stolpfotens grepp och lockets hörn passar mot formen, och hålet för stolpen har gjorts trängre efter provet. Locket, insatserna och stolpkragarna är omritade efter provet. De stora delarna är inte utskrivna än. Se [`cad/README.md`](cad/README.md). |
+| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel. Provbitarna är utskrivna och provade: stolpfotens grepp och lockets hörn passar mot formen, och hålet för stolpen har gjorts trängre efter provet. Locket, insatserna och stolpkragarna är omritade efter provet. Lampans glidfästen och skal är nya och inte utskrivna. De stora delarna är inte utskrivna än. Se [`cad/README.md`](cad/README.md). |
 
 Hittar du något som inte stämmer när du bygger: skriv ett ärende på GitHub, så rättar vi.
 

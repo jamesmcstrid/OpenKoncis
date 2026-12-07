@@ -62,15 +62,17 @@ handle_plate_h = 18;
 post_type = "rail"; // [rail:Gardinskena i aluminium, dowel:Rundstav i trä]
 // Skenans långa mått, över de två öppna sidorna från läpp till läpp (skjutmått: 22,2)
 rail_long = 22.2;
-// Skenans korta mått, över de två släta sidorna. Inte mätt med skjutmått. Beräknat från innermåttet och godstjockleken, och ett foto av ändytan ger samma värde (MÄT!)
-rail_short = 15.3; // MÄT!
+// Skenans korta mått, över de två släta sidorna (skjutmått: 14,9)
+rail_short = 14.9;
+// Kanalernas innermått mellan de två släta sidorna. Styr glidfästets tunga (skjutmått: 12,45 till 12,6)
+rail_inner_w = 12.5;
 // Spel mellan skena och hål, sammanlagt på varje mått. Provringen med 0,5 satt för löst
 rail_clearance = 0.3; // [0:0.1:1.2]
-// Skenans godstjocklek, används bara för ritningen (beräknat ur de andra måtten: 1,4)
+// Godstjocklek i skenans läppar och liv. Styr glidfästets tunga och tappar (beräknat ur de andra måtten: 1,4)
 rail_wall = 1.4;
-// Den djupa kanalens innermått från läpp till liv, används bara för ritningen (skjutmått: 11,0)
+// Den djupa kanalens djup, från läpparnas insida till livet. Styr glidfästets tappar och låsskruvens längd (skjutmått: 11,0)
 rail_cavity_deep = 11.0;
-// Den djupa kanalens öppning mellan läpparna (skjutmått: 7,6)
+// Den djupa kanalens öppning mellan läpparna. Glidfästets hals går genom den (skjutmått: 7,6)
 rail_slot_deep = 7.6;
 // Den grunda kanalens öppning mellan läpparna (skjutmått: 9,0)
 rail_slot_shallow = 9.0;
@@ -107,12 +109,65 @@ fin_t = 4;
 // Hål i stödvingarna för buntband runt handtaget
 handle_tie_holes = true;
 
-/* [Lampa och lampfäste] */
+/* [Lampskena, glidfästen och skal] */
+// LED-ytans höjd över lockets översida, används bara i sammanställningen
+lamp_height = 250;
+// LED-remsans bredd. Lampskenans släta sida är 22 mm bred, så två remsor på 10 mm får plats bredvid varandra
+strip_w = 10;
+// Antal LED-remsor bredvid varandra
+strip_count = 2;
+// LED-remsans tjocklek med lysdioder
+strip_t = 1.6;
+// LED-remsornas längd, används bara i sammanställningen
+strip_length = 250;
+// Tjocklek på glidfästets platta mellan stolpen och lampskenans ände
+slider_plate_t = 4.5;
+// Spalt mellan plattan och stolpen när låsskruven är åtdragen
+slider_gap = 0.6;
+// Spel på varje sida om glidfästets tunga i stolpens kanal. Öka om fästet går trögt
+slider_clearance = 0.35; // [0.1:0.05:0.8]
+// Tungans tjocklek inne i kanalen. Den rymmer M4-muttern och får plats även i skenans grunda kanal
+slider_head_t = 6.4;
+// Hur långt under lampskenan låsskruven sitter, mätt till skruvens mitt
+slider_screw_drop = 6.5;
+// Hur långt tapparna når in i lampskenans ändar
+slider_pin_l = 10;
+// Spel mellan tapparna och lampskenans kanaler
+slider_pin_clearance = 0.5; // [0.2:0.05:1]
+// Spel mellan lampskenans ände och glidfästets platta, i varje ände
+lamp_rail_end_play = 1;
+// Skalets godstjocklek i sidorna
+shell_wall = 2;
+// Skalets tjocklek i översidan
+shell_top = 2.4;
+// Luftspalt mellan lampskenan och skalet, på sidorna och ovanför. Luften kyler skenan
+shell_air = 3;
+// Hur långt skalets kanter hänger nedanför LED-ytan. Kanterna skymmer lysdioderna från sidan
+shell_skirt = 12;
+// Hur långt skalet går förbi stolpens utsida
+shell_past_post = 4;
+// Radie på skalets rundade överkant. Rundningen börjar på 45 grader vid översidan, som på locket
+shell_edge_r = 6;
+// Skalets hörnradie sett uppifrån
+shell_corner_r = 7;
+// Spalt runt stolpen i skalets gaffel, på varje sida
+shell_post_clearance = 0.4;
+// Spalt mellan de två skalhalvorna på mitten
+shell_seam = 0.4;
+// Höjden på snäppfingrarnas klackar, som griper in i lampskenans spår. 0 ger inga klackar, då ligger skalet löst på skenan
+shell_snap = 0.5; // [0:0.1:0.8]
+// Ventilationsslitsarnas bredd i skalets översida. 0 ger inga slitsar
+shell_vent_w = 3;
+// Ventilationsslitsarnas längd
+shell_vent_l = 17;
+
+/* [Lampfäste för rundstav] */
+// Gäller bara om stolparna är rundstavar. Då används lamp_bracket.scad med en färdig LED-list i stället för lampskenan
 // LED-listens längd
 lamp_length = 220;
-// LED-listens bredd (inte köpt än, mät din list)
+// LED-listens bredd (mät din list)
 lamp_width = 22;
-// LED-listens tjocklek (inte köpt än, mät din list)
+// LED-listens tjocklek (mät din list)
 lamp_thickness = 8;
 // Hur långt bländskyddets kanter hänger nedanför LED-ytan
 shield_skirt = 12;
@@ -134,8 +189,6 @@ collar_slit = 3;
 cable_notch_w = 7;
 // Kabelurtagets djup
 cable_notch_d = 9;
-// LED-ytans höjd över lockets översida, används bara i sammanställningen
-lamp_height = 250;
 
 /* [Lock] */
 // Lockskivans tjocklek
@@ -369,11 +422,30 @@ pan_bottom_half_l = pan_opening_l/2 - pan_wall_inset;
 // Väggens lutning, mm inåt per mm nedåt
 pan_wall_slope = pan_wall_inset/pan_height;
 
-// Lampfästet
+// Lampfästet för rundstav
 collar_hx = post_hx + collar_wall;
 collar_hy = post_hy + collar_wall;
 shield_w = lamp_width + 2*tie_gap + 2*shield_wall;
 shield_h = shield_top + lamp_thickness + shield_skirt;
+
+// Lampskenan är en bit av samma gardinskena som stolparna. Den ligger
+// tvärs mellan stolparna med en slät sida nedåt.
+// De två släta sidornas godstjocklek
+rail_side_wall = (rail_short - rail_inner_w)/2;
+// Den grunda kanalens djup, från läpparnas insida till livet
+rail_cavity_shallow = rail_long - 3*rail_wall - rail_cavity_deep;
+// Lampskenans längd: avståndet mellan glidfästenas plattor minus spelet,
+// avrundat nedåt till hel millimeter
+lamp_rail_length = floor(2*(post_center_x - rail_long/2 - slider_gap - slider_plate_t - lamp_rail_end_play));
+// Glidfästets höjd nedanför lampskenans undersida
+slider_drop = slider_screw_drop + m4_clear_d/2 + 1.4;
+// Skalets mått. Höjderna räknas från lampskenans undersida.
+shell_inner_w = rail_long + 2*shell_air;
+shell_w = shell_inner_w + 2*shell_wall;
+shell_z0 = -(strip_t + shell_skirt);
+shell_z1 = rail_short + shell_air + shell_top;
+// Skalets längd från mitten till ytteränden
+shell_x_end = post_center_x + rail_long/2 + shell_past_post;
 
 // Lockets öppningar för insatserna. Höger öppning räknas från skarven,
 // vänster är spegelbilden. Origo för öppningen är dess mitt.
@@ -467,8 +539,8 @@ module post_section_2d() {
         web_x = -rail_long/2 + t + rail_cavity_deep;   // livets sida mot den djupa kanalen
         // Två släta sidor
         for (s = [-1, 1])
-            translate([-rail_long/2, s > 0 ? rail_short/2 - t : -rail_short/2])
-                square([rail_long, t]);
+            translate([-rail_long/2, s > 0 ? rail_short/2 - rail_side_wall : -rail_short/2])
+                square([rail_long, rail_side_wall]);
         // Liv mellan sidorna
         translate([web_x, -rail_short/2]) square([t, rail_short]);
         // Läppar: djupa kanalen mot negativ x, grunda mot positiv x

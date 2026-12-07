@@ -45,7 +45,7 @@ module fit_rim_gauge() {
     }
 }
 
-// 2. Stolpring med samma hål som stolpfoten och lampfästet
+// 2. Stolpring med samma hål som stolpfoten och stolpkragen
 module fit_post_ring() {
     linear_extrude(5) difference() {
         post_hole_2d(2);

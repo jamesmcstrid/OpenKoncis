@@ -17,7 +17,7 @@ Du ska ha gjort det här:
 - [ ] Skrivit ut alla delar. Till varje öppning i locket behövs två tråg eller en rund kruka.
 - [ ] Flashat ESP32-kortet, se [README](../README.md#3-flasha-esp32).
 
-Verktyg: bågfil (järnsåg), fil, avbitare, insexnyckel eller mejsel för M4, sax och en linjal.
+Verktyg: bågfil (järnsåg), fil, avbitare, insexnyckel 3 mm för M4-skruvarna, lödkolv, sax och en linjal.
 
 ## 1. Koppla elektroniken i boxen
 
@@ -28,23 +28,24 @@ Gör kopplingen på bordet, med korten liggande i elektronikboxens låda. Då ka
 1. **Trä två buntband genom lådans botten.** Varje buntband går in genom ett hål vid lådans kortände, längs insidan av botten och ut genom hålet bredvid. Gör likadant i andra änden. Dra inte ihop dem än. De ska senare gå runt stolpen.
 2. **Tejpa fast korten.** ESP32-kortet ligger längs den ena långsidan med **stiften uppåt** och USB-porten mot öppningen i lådans kortände. Sätt skumtejpen mot plåtkåpan på kortets ovansida. MOSFET-modulen ligger bredvid.
 3. **Koppla enligt [kopplingsschemat](WIRING.md#koppla-steg-för-steg).** Wago-klämmorna får ligga löst i lådan.
-4. **Prova.** Lampan ska gå att tända och dimra från Home Assistant, och sensorn "Låg vattennivå" ska byta läge när du lyfter flottören.
+4. **Prova.** LED-remsorna ska gå att tända och dimra från Home Assistant, och sensorn "Låg vattennivå" ska byta läge när du lyfter flottören. Låt inte remsorna lysa på full styrka mer än någon minut innan de sitter på lampskenan. De behöver skenan för att bli av med värmen.
 5. Låt locket vara av. Kablarna läggs i urtagen först när boxen sitter på stolpen.
 
-Lådan är ritad för två Wago-klämmor, men kopplingen använder fyra (två stora och två små). Det ska gå in, men det är inte provat. Blir det för trångt: öka `box_end_margin` i `config.scad` och skriv ut lådan igen. Den tar två timmar.
+Lådan är ritad för två Wago-klämmor, men kopplingen använder fyra (två stora och två små) och en liten spänningsomvandlare. Tejpa omvandlaren ovanpå MOSFET-modulen med skumtejp emellan. Det ska gå in, men det är inte provat. Blir det för trångt: öka `box_end_margin` i `config.scad` och skriv ut lådan igen. Den tar två timmar.
 
 ## 2. Kapa gardinskenan
 
-Stolparna är två bitar av en gardinskena i aluminium. Skenans beslag och ändstopp används inte.
+Stolparna och lampskenan är tre bitar av samma gardinskena i aluminium. Skenans beslag och ändstopp används inte.
 
-1. Mät upp två bitar på **40 cm** och märk runt om med en penna.
+1. Mät upp två bitar på **40 cm** till stolparna och en bit på **26 cm** till lampskenan. Märk runt om med en penna.
 2. Kapa med en bågfil. Lägg skenan mot en bordskant och såga med lätta tag, aluminium är mjukt.
-3. Fila bort graderna i ändarna, både utanpå och i kanalerna. Kanterna är vassa efter sågningen.
-4. Prova skenan i stolpringen från provbiten. Den ska gå i för hand och bara glappa ett par tiondelar.
+3. Lampskenan ska vara **260 mm**. Blir den en millimeter för kort gör det inget, men den får inte bli längre. Fila ner änden om den blev för lång.
+4. Fila bort graderna i ändarna, både utanpå och i kanalerna. Kanterna är vassa efter sågningen, och glidfästena ska gå in i kanalerna.
+5. Prova stolparna i stolpringen från provbiten. Skenan ska gå i för hand och bara glappa ett par tiondelar.
 
 Sitter skenan löst i stolpfoten senare: linda ett varv tejp runt den nedersta delen.
 
-Använder du rundstav i trä i stället: kapa två bitar på 40 cm och slipa ändarna.
+Använder du rundstav i trä i stället: kapa två bitar på 40 cm och slipa ändarna. Lampan byggs då på ett annat sätt, se [`cad/README.md`](../cad/README.md#mät-din-stolpe).
 
 ## 3. Sätt stolpfötterna på formen
 
@@ -79,7 +80,7 @@ Lägg på locket nu, innan stolparna står i fötterna. Då går halvorna att s�
 2. Sänk ner höger halva på samma sätt.
 3. Titta under sargen. Den ska hänga fritt, ungefär 2 mm över bänken. Står sargen på bänken vilar locket inte på formen, se [felsökningen](#felsökning).
 4. Ställ en stolpkrage över varje stolpfot, med **den plana sidan utåt**. Kragen täcker rörets topp och greppet och ligger lös på locket.
-5. Tryck ner skenorna genom kragarnas hål och ner i rören. De ska gå 7 cm ner. Skenan har en djup och en grund kanal. Vänd den högra skenan så att **den djupa kanalen pekar in mot formen**. Där ska lampans sladd ligga.
+5. Tryck ner de två långa skenorna genom kragarnas hål och ner i rören. De ska gå 7 cm ner. Skenan har en djup och en grund kanal. Vänd båda skenorna så att **den djupa kanalen pekar in mot formen**. Där ska lampans fästen glida, och i den högra ska lampans sladd ligga.
 6. Ställ påfyllningsproppen i det mindre hålet i vänster halva.
 
 ![Stolpkrage](../cad/img/post_collar.png)
@@ -94,17 +95,38 @@ Lägg på locket nu, innan stolparna står i fötterna. Då går halvorna att s�
 
 Det här är bara kontrollerat i ritningen. Elektronikboxen måste sitta så högt som steg 6 säger, annars får kragen inte plats under den.
 
-## 5. Sätt lampfästena på stolparna
+## 5. Bygg lampan
 
-![Lampfäste](../cad/img/lamp_bracket.png)
+![Lampan med ena skalhalvan lyft](../cad/img/lamp_detail.png)
 
-De två lampfästena är likadana. Varje fäste har en klämring för stolpen och en arm som samtidigt är bländskydd. Armarna möts mitt över formen.
+Lampan är den korta biten av gardinskenan, lampskenan, med LED-remsorna på undersidan. Den hänger mellan stolparna i två glidfästen. På bilden är höger skalhalva lyft och höger stolpe kapad, så att glidfästet syns.
 
-1. Tryck in en M4-mutter i sexkantsfickan på varje klämring. Sätt i skruven från andra sidan, men dra inte åt.
-2. Trä fästena på var sin stolpe. **Klämringens slits ska peka utåt**, bort från formen, och rännan ska öppna sig nedåt. Klämringen är rektangulär, så fästet pekar rakt in över formen av sig självt.
-3. Dra åt skruvarna lätt, så högt upp att du kommer åt underifrån.
+**Klistra remsorna på lampskenan.**
 
-LED-listen sätts dit i steg 7.
+1. Lampkabeln ska redan vara lödd på remsorna, se [kopplingsschemat](WIRING.md#koppla-steg-för-steg). Sitter kabeln kvar i MOSFET-modulen efter provet i steg 1: skruva loss den och märk plusledaren med en tejpbit.
+2. Torka av skenans ena släta sida med lite T-sprit.
+3. Dra av skyddsfilmen och klistra remsorna bredvid varandra på den släta sidan, mitt på skenan i längsled. Änden med kabeln ska hamna åt samma håll på båda. Remsorna får vara högst 25 cm långa, då blir det några millimeter fritt i varje ände.
+4. Tryck fast remsorna längs hela längden. De ska ligga mot aluminiumet överallt, annars blir de för varma.
+5. Sätt en bit eltejp över lödningarna, så att ingen blank ledare kan nudda skenan.
+
+**Sätt i muttrarna.**
+
+![Glidfäste](../cad/img/lamp_slider.png)
+
+Glidfästet har en platta, en tunga på ena sidan och två tappar på den andra. På bilden står det som när det sitter på stolpen.
+
+6. Skjut in en M4-mutter i fickan i tungans underkant, med två platta sidor mot fickans väggar.
+7. Skruva i M4-skruven från plattans sida, genom hålet och in i muttern. Skruva bara tills den har tagit gäng.
+8. Gör likadant med det andra fästet.
+
+**Häng upp lampan.**
+
+9. Stick in ett glidfäste i var ände av lampskenan, med tapparna i skenans två kanaler. Remsorna ska peka nedåt och skruvarna ska sitta under skenan.
+10. Håll ihop skenan och fästena med en hand i varje ände. Lyft dem över stolparnas toppar, med remsornas kabel åt höger.
+11. Trä ner de två tungorna i stolparnas kanaler, båda samtidigt. Tungan ska hamna bakom kanalens läppar, och plattan ska ligga mot stolpens sida.
+12. Sänk lampan till ungefär 25 cm över locket och dra åt de två skruvarna lätt. Skruven trycker mot kanalens botten. Dra tills fästet inte glider, inte hårdare.
+
+Skalet sätts på i steg 7, när sladden är dragen.
 
 ## 6. Sätt boxen på stolpen
 
@@ -112,18 +134,20 @@ LED-listen sätts dit i steg 7.
 2. Sätt lådan med **5 cm luft mellan stolpkragens överkant och lådans underkant**. Då går höger lockhalva att lyfta av under lådan, med kragen ovanpå.
 3. Dra de två buntbanden runt stolpen, tätt intill skenans släta sidor, och dra åt. Klipp av ändarna.
 
-Lampfästet kan inte passera lådan, så lådans överkant bestämmer hur lågt lampan kan sitta. Vill du kunna sänka lampan 3 cm längre: sätt lådan med 2 cm luft över kragen. Då måste du lyfta stolparna ur fötterna innan höger lockhalva går att ta av.
+Lampan kan inte passera lådan, så lådans överkant bestämmer hur lågt lampan kan sitta. Vill du kunna sänka lampan 3 cm längre: sätt lådan med 2 cm luft över kragen. Då måste du lyfta stolparna ur fötterna innan höger lockhalva går att ta av.
 
-## 7. Fäst LED-listen
+## 7. Dra lampans sladd och sätt på skalet
 
-1. Lägg LED-listen i rännan underifrån, med **lysdioderna nedåt**. Sladden ska komma ut vid den högra stolpen.
-2. Bind fast listen med två buntband i varje fäste. Buntbandet går ner genom hålet på ena sidan om listen, under listen och upp genom hålet på andra sidan. Lägg det mellan två lysdioder om det går.
-3. Sitter lampans sladd kvar i MOSFET-modulen efter provet i steg 1: skruva loss den. Märk plusledaren med en tejpbit.
-4. Led sladden ut genom urtaget vid klämringen och ner i skenans kanal, på sidan mot formen. Lämna en liten båge vid lampfästet, så att du kan flytta lampan upp och ner.
-5. Trä sladdens ände ner genom kanalen, under boxens två buntband. Ta ut den ur kanalen strax ovanför stolpkragen, led den runt stolpen och upp till boxens nederände. Skruva fast ledarna i `OUT+` och `OUT-` igen. Räcker sladden inte: skarva den med en bit av den avklippta sladden och två Wago-klämmor till.
-6. Tryck på kabelklämmorna ovanför boxen, från formens håll. Den hela sidan ska täcka kanalen.
+1. Led sladden från remsornas ände ner under det högra glidfästet och in i stolpens kanal, på sidan mot formen. Lämna en liten båge under lampan, så att du kan flytta den upp och ner.
+2. Trä sladdens ände ner genom kanalen, under boxens två buntband. Ta ut den ur kanalen strax ovanför stolpkragen, led den runt stolpen och upp till boxens nederände. Skruva fast ledarna i `OUT+` och `OUT-` igen.
+3. Tryck på kabelklämmorna ovanför boxen, från formens håll. Den hela sidan ska täcka kanalen.
+4. Sätt på skalet. Håll en halva över lampskenan med gaffeln mot stolpen, så att stolpen hamnar mellan gaffelns ben. Tryck halvan rakt ner tills snäppfingrarna knäpper fast i skenans spår. Gör likadant med den andra halvan. Halvorna möts mitt på lampan.
 
-Buntbanden binder också ihop de två fästena, så att lampan blir en rak enhet.
+![Skalhalva](../cad/img/lamp_shell.png)
+
+Bilden visar en skalhalva upp och ner, så som den skrivs ut. Ribborna vilar på lampskenan, och de fyra små fingrarna griper in i skenans spår.
+
+Skalet lyfts av rakt uppåt. Ta i kanterna nära mitten och dra, så släpper fingrarna.
 
 ## 8. Montera flottörbrytaren
 
@@ -152,7 +176,7 @@ De två mindre hålen i locket är lika stora. Du kan byta plats på propp och f
 1. Lägg lampans sladd, flottörens sladd och matningskabeln i urtagen i lådans nederände.
 2. Dra ett buntband genom de yttre hålen i botten och runt kablarna. Det avlastar kopplingarna om någon rycker i en sladd.
 3. Tryck på locket.
-4. Låt matningskabeln hänga i en båge under boxen innan den går till laddaren. Då droppar eventuellt vatten av i bågens lägsta punkt.
+4. Låt matningskabeln hänga i en båge under boxen innan den går till nätaggregatet. Då droppar eventuellt vatten av i bågens lägsta punkt.
 
 ## 10. Prova med vatten
 
@@ -232,9 +256,9 @@ Blir substratet för blött, till exempel om det blir grönt på ytan: fyll bara
 
 Formen kan inte lyftas rakt upp. Stolpfötternas läppar ligger under formens kant, ovanför handtagens gångjärn. Gör så här:
 
-1. Dra ur laddaren.
+1. Dra ur nätaggregatet.
 2. Lyft ur flottörhållaren och låt den hänga i sin sladd.
-3. Lyft de två stolparna rakt upp ur fötterna, med lampan och boxen kvar på stolparna. Lägg ner dem. Stolpkragarna blir liggande på locket, ta bort dem.
+3. Lyft de två stolparna rakt upp ur fötterna, båda samtidigt, med lampan och boxen kvar på stolparna. Lägg ner dem plant. Dra inte isär stolparna: lampskenan hänger bara på glidfästenas tappar. Stolpkragarna blir liggande på locket, ta bort dem.
 4. Lyft lockhalvorna rakt upp, höger halva först, med insatserna kvar. Ställ dem på en bricka. Halvan står på sin sarg, så insatserna hänger fritt och vilar inte på sina vekar.
 5. Har du låst fötterna med buntband: klipp av buntbanden. Dra ut fötterna åt sidorna.
 6. Töm och skölj formen. Sätt ihop allt i omvänd ordning, se [steg 3](#3-sätt-stolpfötterna-på-formen) och [steg 4](#4-lägg-på-locket-och-sätt-i-stolparna).
@@ -243,7 +267,7 @@ Vill du slippa plocka isär: lyft ur insatserna och sug upp vattnet med en svamp
 
 ## Lampans höjd och odlingslägen
 
-Lossa M4-skruvarna ett halvt varv, flytta lampan och dra åt igen. Dra åt tills fästet inte glider, inte hårdare. Plasten kan spricka.
+Låsskruvarna sitter under lampskenan, en vid varje stolpe, och pekar in mot stolpen. Du når dem inifrån med insexnyckelns långa ände. Lossa båda ett halvt varv, flytta lampan med en hand i varje ände och dra åt igen. Dra åt tills fästet inte glider, inte hårdare. Plasten kan spricka.
 
 - **När fröna gror:** så lågt det går. Med boxen 5 cm över stolpkragen blir det ungefär 16 cm över locket, alltså 14 cm över insatsernas kragar.
 - **När plantorna växer:** håll 10–20 cm mellan lampan och plantornas toppar. Flytta upp lampan efter hand. Med 40 cm långa stolpar når den som högst cirka 33 cm över locket.
@@ -254,7 +278,9 @@ Lossa M4-skruvarna ett halvt varv, flytta lampan och dra åt igen. Dra åt tills
 | Bleka eller torra bladspetsar närmast lampan | För nära | Höj lampan |
 | Örterna växer fortare än du hinner äta | – | Byt till Slow Mode |
 
-Höjderna är tumregler för svaga LED-lister. Prova dig fram med din lampa.
+Höjderna är tumregler. Starka LED-remsor kan behöva större avstånd, så prova dig fram med din lampa.
+
+**Känn på lampan.** Lampskenan ska bli varm men inte het. Låt lampan lysa en timme på full styrka första gången och känn på skenan vid en stolpe. Kan du inte hålla kvar fingret är den för varm: sänk "Ljusstyrka Normal" tills det går.
 
 **Lägena** byter du på dashboarden eller under enheten i Home Assistant:
 
@@ -293,7 +319,11 @@ De utskrivna delarna är inte livsmedelsgodkända. De har kontakt med vatten och
 | Locket går inte ner över stolpfötterna | Stolpfötterna står inte mitt på kortsidorna | Skjut fötterna i sidled tills de står mitt för urtagen. |
 | En insats vickar eller sitter högre än de andra | Skräp på öppningens sneda kant, eller för trång passning | Torka rent kanten. Hjälper inte det: öka `insert_gap` i `config.scad` och skriv ut insatsen igen. |
 | Höger lockhalva går inte att lyfta av | Elektronikboxen sitter för lågt, så stolpkragen tar i den | Lyft stolparna ur fötterna först, se [Så byter du vatten](#så-byter-du-vatten). Eller flytta upp boxen. |
-| Lampfästet glider ner | Klämringen är för stor för stolpen | Linda ett varv tejp runt stolpen där fästet ska sitta. |
+| Lampan glider ner | Låsskruven är för löst dragen, eller muttern har ramlat ur sin ficka | Dra åt skruven lite till. Hjälper inte det: lyft av lampan och kontrollera att muttern sitter i tungan och att stolpens djupa kanal pekar mot formen. |
+| Glidfästet går inte ner i stolpens kanal | Det sitter en grad kvar i kanalen efter sågningen, eller passningen är för trång | Fila rent i kanalens ände. Hjälper inte det: öka `slider_clearance` i `config.scad` och skriv ut fästet igen. |
+| Lampskenan får inte plats mellan glidfästena | Skenan är längre än 260 mm | Fila ner ena änden. |
+| Skalet sitter löst eller går inte att trycka på | Snäppfingrarna passar inte din skena | Ändra `shell_snap` i `config.scad`, se [`cad/README.md`](../cad/README.md#utskriftsinställningar). Skalet fungerar också utan fingrar, då ligger det löst på skenan. |
+| Lampskenan blir het | För starka LED-remsor, eller remsorna ligger inte an mot skenan | Sänk ljusstyrkan. Tryck fast remsorna. Lägg inte mer än cirka 12 W på skenan. |
 | Stolparna vickar | Foten har glidit ut, eller stolpen sitter löst i röret | Skjut in foten och lås den med buntband runt handtaget. Linda tejp runt stolpens nederdel. |
 | Skenan går inte ner i stolpfoten | Skenan är grövre än ritningen räknar med, eller det sitter en grad kvar efter sågningen | Fila bort graden. Hjälper inte det: mät skenan, rätta `rail_long` och `rail_short` i `config.scad` och skriv ut stolpfötterna igen. |
 | Små flugor runt plantorna | Sorgmyggor, de trivs i blött substrat | Täck ytan med ett tunt lager perlit eller sand. Sätt upp gula klisterskivor. |
@@ -302,6 +332,7 @@ De utskrivna delarna är inte livsmedelsgodkända. De har kontakt med vatten och
 
 ## Säkerhet
 
-- Allt går på 5 volt. Laddaren är den enda delen med nätspänning. Sätt den i ett uttag en bit från diskhon.
+- Lampan går på 12 eller 24 volt och elektroniken på 5 volt. Nätaggregatet är den enda delen med nätspänning. Sätt det i ett uttag en bit från diskhon.
 - Boxen ska sitta med kabelöppningen nedåt, och matningskabeln ska hänga i en båge under den.
-- Dra ur laddaren innan du byter vatten eller öppnar boxen.
+- Dra ur nätaggregatet innan du byter vatten eller öppnar boxen.
+- Lampskenan blir varm när lampan lyser. Låt den svalna innan du tar av skalet eller flyttar lampan.

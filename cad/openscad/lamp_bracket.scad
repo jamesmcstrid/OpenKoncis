@@ -1,5 +1,9 @@
 // =====================================================================
-// OpenKoncis - Lampfäste med bländskydd (skriv ut 2 st, likadana)
+// OpenKoncis - Lampfäste med bländskydd, för rundstav (skriv ut 2 st)
+//
+// Används bara när stolparna är rundstavar i trä. Med gardinskenan
+// byggs lampan i stället av en lampskena med glidfästen och skal, se
+// lamp_slider.scad och lamp_shell.scad.
 //
 // En klämring som träs på stolpen och dras åt med en M4-skruv, en
 // kort arm in mot mitten och ena halvan av bländskyddet. För
