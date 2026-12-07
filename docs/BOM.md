@@ -15,8 +15,7 @@ Räkna med **ungefär 700–1 000 kr** om du har en 3D-skrivare och köper allt 
 | **Veksnöre** | Flätat snöre i **polyester eller nylon**, 3–6 mm. Inte bomull (möglar) och inte polypropen (suger inte vatten). | 2 m | 40 kr för 20 m | Butik (Biltema, flätat polyestersnöre Ø 3 mm). Sugförmågan hos just det snöret är inte provad. |
 | **Odlingssubstrat** | Kokosfiber, gärna blandad med perlit. Lecakulor går också. | 1–2 liter | 30–60 kr | Uppskattat |
 | **Näring** | Flytande näring för hydrokultur. Vanlig krukväxtnäring saknar ofta ämnen som jorden annars bidrar med. | 1 flaska | 50–90 kr | Uppskattat |
-| Fiberduk, tunn | En liten bit. Kläs i krukorna så att substratet inte rinner ut genom slitsarna. Färdiga odlingspluggar är ett alternativ. | En bit | 20–40 kr | Uppskattat |
-| Nätkrukor, 5 cm | Bara om du inte vill skriva ut krukorna själv. Kallas även "net pots" eller "net cups", 2 tum. Högst 50 mm höga, annars slår de i tankens botten. Köpta krukor har ingen kant som sticker upp över locket. | 6 | 30–60 kr för 10–25 st | Uppskattat |
+| Fiberduk, tunn | En liten bit. Kläs i insatserna så att substratet inte rinner ut genom slitsarna. Färdiga odlingspluggar är ett alternativ. | En bit | 20–40 kr | Uppskattat |
 
 ## Elektronik
 
@@ -37,7 +36,7 @@ Räkna med **ungefär 700–1 000 kr** om du har en 3D-skrivare och köper allt 
 
 | Del | Vad du ska leta efter | Antal | Pris | Källa |
 |---|---|---|---|---|
-| **PETG-filament** | 1,75 mm, mörk eller ogenomskinlig färg till lock och krukor. PETG tål fukt och värme bättre än PLA. | Cirka 700 g | 240–390 kr/kg | Butik (Clas Ohlson m.fl.) |
+| **PETG-filament** | 1,75 mm, mörk eller ogenomskinlig färg till lock och insatser. PETG tål fukt och värme bättre än PLA. | Cirka 800 g, eller 1 kg om du skriver ut både tråg och runda krukor | 240–390 kr/kg | Butik (Clas Ohlson m.fl.) |
 | **Skruv M4 × 20** | Cylinderhuvud med insex, gärna rostfri. Till lampfästenas klämringar. | 2 | 25 kr för 25 st | Butik (Biltema) |
 | **Mutter M4** | Vanlig sexkantsmutter. | 2 | cirka 20 kr/påse | Uppskattat |
 | **Buntband** | 2,5–3,6 mm breda, **cirka 200 mm långa**. Kortare räcker inte runt stolpen. | cirka 10 | 30–50 kr för 100 st | Uppskattat |

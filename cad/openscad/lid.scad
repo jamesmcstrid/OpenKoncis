@@ -6,14 +6,21 @@
 // har en kil som går in under höger halva, så inget ljus kommer
 // igenom skarven. Lägg vänster halva först, sedan höger.
 //
-// Med lid_skirt = true får locket en sarg som hänger ner runt formen
-// och döljer den. Sargen går utanför stolpfötternas stödvingar och
-// slutar strax över bänkskivan. Stolpfotens rör sticker ut genom ett
-// urtag i varje kortsida. Urtaget är öppet utåt, så lockhalvan kan
-// lyftas rakt upp och sedan dras in mot mitten.
+// Varje halva har en stor öppning för en insats (se insert.scad): två
+// smala tråg eller en rund kruka. Öppningen har ett säte som lutar 45
+// grader, och insatsen lyfts rakt upp. Två små klackar i sätet, mitt på
+// framkanten och baksidan, håller varje tråg på plats.
 //
-// Påfyllningshålet och flottörhålet är lika stora. Proppen och
-// flottörhållaren är lösa delar som ställs i hålen.
+// Med lid_skirt = true får locket en sarg som hänger ner runt formen
+// och döljer den. Överkanten är rundad och de översta millimetrarna är
+// en aning bredare än sargen (huven). Sargen är så lång att stolpfötterna
+// står innanför den. Foten står i ett urtag i varje kortsida. Urtaget är
+// öppet utåt, så lockhalvan kan lyftas rakt upp och sedan dras in mot
+// mitten. Lyft den så högt att sargens underkant går över stödvingarna.
+//
+// Påfyllningshålet och flottörhålet ligger i remsan framför öppningarna
+// och är lika stora. Proppen och flottörhållaren är lösa delar som
+// ställs i hålen.
 //
 // Utskrift: lockhalvorna skrivs med översidan mot skrivbordet (så som
 // de visas här). Proppen och flottörhållaren visas också i sitt
@@ -27,23 +34,32 @@ include <config.scad>
 lid_part = "both"; // [left:Vänster lockhalva, right:Höger lockhalva, plug:Påfyllningspropp, float_cup:Flottörhållare, both:Hela locket (förhandsvisning)]
 
 /* [Hidden] */
-// Ribbornas djup under skivan är samma som styrkantens
-lid_rib_depth = lid_lip_depth;
 // Hur långt kilen i skarven når in under höger halva
 seam_reach = lid_t - seam_step + lid_rib_depth - 1;
 // Fogbandets bredd på vardera sidan om kilen
 seam_band = 4;
-
-// Kontroller av att hålen får plats. Avståndet mellan två hål
-// räknas kant till kant.
-function hole_gap(p, q, dp, dq) = norm([p[0] - q[0], p[1] - q[1]]) - dp/2 - dq/2;
-aux_points = [fill_xy, float_xy];
-min_pot_aux_gap = min([for (p = pot_positions, a = aux_points) hole_gap(p, a, pot_hole_d, aux_hole_d)]);
-min_rim_gap = min([for (p = pot_positions, a = aux_points) hole_gap(p, a, pot_rim_d, aux_rim_d)]);
-lip_inner_l = pan_opening_l/2 - lid_lip_clearance - lid_lip_wall;
-lip_inner_w = pan_opening_w/2 - lid_lip_clearance - lid_lip_wall;
 // Luft runt stolpfotens tunga där den går ut under sargen
 skirt_tongue_margin = 2;
+// Sätesringens tjocklek under skivan (vinkelrätt mot sätet) och dess
+// vågräta mått
+seat_ring_t = lid_lip_wall;
+seat_ring_h = seat_ring_t*sqrt(2);
+// Största mått för en lockhalva i utskriftsläge (skrivbord 220 x 220 mm)
+print_max_l = 180;
+print_max_w = 210;
+
+// Minsta godstjocklek mellan rundningen och lockskivans inre hörn
+// (där skivans undersida möter sargens insida), räknad i snittet.
+// Koordinater: x inåt från huvens utsida, z uppåt från skivans undersida.
+// Rundningens medelpunkt ligger lid_edge_r innanför utsidan.
+function edge_wall_min() =
+    let(r = lid_edge_r,
+        zc = lid_t - edge_arc_h,
+        w = skirt_wall + skirt_cap_step,
+        d = norm([w - r, -zc]),
+        a = atan2(-zc, r - w))
+    (a >= 0 && a <= 45) ? r - d
+        : min(norm([w, -zc]), norm([w - edge_top_inset, -lid_t]));
 
 // Minsta spalt mellan sargens insida och formens kant i hörnen. Formens
 // hörnradie är en uppskattning, därför räknar kontrollen med halva radien.
@@ -56,12 +72,21 @@ function skirt_corner_gap() =
         ? min(skirt_inner_half_l - pan_body_l/2, skirt_inner_half_w - pan_body_w/2)
         : r_i - r_p - norm([px - cx, py - cy]);
 
+// Kontroller av att hålen får plats. Avståndet mellan två hål
+// räknas kant till kant.
+aux_points = [fill_xy, float_xy];
+// Avstånd från påfyllningshålets krage till öppningens framkant och
+// till styrkanten. Öppningen ligger helt bakom framkanten, så avståndet
+// i y är en säker underkant.
+aux_rim_gap_insert = abs(aux_y - insert_y_front) - aux_rim_d/2;
+aux_rim_gap_lip = (lip_inner_w - abs(aux_y)) - aux_rim_d/2;
 module lid_checks() {
-    assert(pot_px >= pot_hole_d + 3 || pot_columns == 1, "Krukhålen går ihop på längden. Minska pot_hole_d eller pot_columns.");
-    assert(pot_py >= pot_hole_d + 3 || pot_rows == 1, "Krukhålen går ihop på bredden. Minska pot_hole_d eller pot_rows.");
-    assert((pot_columns - 1)/2*pot_px + pot_hole_d/2 + 2 <= lip_inner_l, "Krukhålen når ut i lockets styrkant på längden.");
-    assert((pot_rows - 1)/2*pot_py + pot_hole_d/2 + 2 <= lip_inner_w, "Krukhålen når ut i lockets styrkant på bredden.");
-    assert(min_pot_aux_gap >= 3, "Påfyllnings- eller flottörhålet ligger för nära ett krukhål.");
+    assert(insert_seam_margin >= seam_reach + 2, "Öppningen ligger för nära skarven. Öka insert_seam_margin.");
+    assert(insert_seam_margin + insert_w + 1 <= lip_inner_l, "Öppningen når ut i lockets styrkant på längden. Minska insert_w.");
+    assert(insert_y_back + 1 <= lip_inner_w && insert_y_front - 1 >= -lip_inner_w, "Öppningen når ut i lockets styrkant på bredden. Minska insert_l.");
+    assert(insert_r >= insert_seat_depth, "insert_r är för liten, sätets hörn blir inte koniska. Öka insert_r.");
+    assert(aux_rim_gap_insert >= 1.5, str("Kragen på propp eller flottörhållare ligger för nära öppningen (", aux_rim_gap_insert, " mm). Minska aux_rim_w eller insert_l."));
+    assert(aux_rim_gap_lip >= 1.5, str("Kragen på propp eller flottörhållare ligger för nära styrkanten (", aux_rim_gap_lip, " mm). Minska aux_rim_w."));
     for (a = aux_points) {
         assert(abs(a[0]) - aux_hole_d/2 >= seam_reach + 2, "Påfyllnings- eller flottörhålet ligger på skarven. Flytta det i sidled.");
         assert(abs(a[0]) + aux_hole_d/2 + 2 <= lip_inner_l && abs(a[1]) + aux_hole_d/2 + 2 <= lip_inner_w,
@@ -80,19 +105,25 @@ module lid_checks() {
                "Sargens hörn är för runda och tar i formens hörn. Minska skirt_corner_r.");
         assert(tongue_w/2 + skirt_tongue_margin <= skirt_outer_w/2 - skirt_corner_r,
                "Stolpfotens tunga når ut i sargens hörn. Minska tongue_w eller skirt_corner_r.");
-        echo(str("Lock med sarg: ", skirt_outer_l, " x ", skirt_outer_w, " mm utvändigt. Största halvan är ",
-                 skirt_outer_l/2 + seam_reach, " x ", skirt_outer_w, " x ", lid_t + skirt_h,
-                 " mm i utskriftsläge. Sargen slutar ", skirt_floor_gap, " mm över bänkskivan."));
+        assert(post_recess > skirt_wall, "post_recess är för liten, foten tar i sargens insida. Öka post_recess.");
+        assert(skirt_cap_step >= 0 && skirt_cap_h >= edge_arc_h + 2 && skirt_cap_h <= skirt_h,
+               "skirt_cap_h är för liten för lid_edge_r (huven ska rymma rundningen) eller högre än sargen.");
+        assert(edge_wall_min() >= 1.4,
+               str("Lockets rundade kant lämnar bara ", edge_wall_min(), " mm vägg vid inre hörnet. Minska lid_edge_r eller öka skirt_wall."));
+        assert(skirt_outer_l/2 + skirt_cap_step + seam_reach <= print_max_l && skirt_outer_w + 2*skirt_cap_step <= print_max_w,
+               str("Lockhalvan blir ", skirt_outer_l/2 + skirt_cap_step + seam_reach, " x ", skirt_outer_w + 2*skirt_cap_step,
+                   " mm i utskriftsläge och får inte plats på ett 220 x 220 mm skrivbord (högst 180 x 210)."));
+        echo(str("Lock med sarg: ", skirt_outer_l + 2*skirt_cap_step, " x ", skirt_outer_w + 2*skirt_cap_step, " mm utvändigt. Största halvan är ",
+                 skirt_outer_l/2 + skirt_cap_step + seam_reach, " x ", skirt_outer_w + 2*skirt_cap_step, " x ", lid_t + skirt_h,
+                 " mm i utskriftsläge. Sargen slutar ", skirt_floor_gap, " mm över bänkskivan. Vägg vid rundningen ",
+                 edge_wall_min(), " mm."));
     }
-    if (min_rim_gap < 0)
-        echo(str("OBS: kragen på propp eller flottörhållare överlappar en krukkrage med ",
-                 -min_rim_gap, " mm. Minska pot_rim_w eller flytta hålen."));
     if (float_end_clearance < 2)
         echo(str("VARNING: flottörbrytarens underkant hamnar bara ", float_end_clearance,
                  " mm över formens botten. Mät brytaren och formen, eller höj den med negativt float_drop."));
     echo(str("Flottör: underkant ", float_end_clearance, " mm över formens botten, larm vid ungefär ",
              float_alarm_level, " mm vatten (uppskattning)."));
-    echo(str("Krukor: botten ", pan_inner_depth + lid_t - pot_depth,
+    echo(str("Insatsernas botten: ", pan_inner_depth + lid_t - insert_depth,
              " mm över formens botten."));
 }
 
@@ -106,29 +137,57 @@ module lid_lip_outline() {
                  pan_opening_r - lid_lip_clearance);
 }
 
-// Lockskivans ytterkontur. Med sarg når skivan ut till sargens utsida.
-module lid_deck_outline() {
-    if (lid_skirt) rounded_rect(skirt_outer_l, skirt_outer_w, skirt_corner_r);
-    else lid_outline();
+// Sargens yttre kontur (utan huven). grow > 0 gör den större.
+module skirt_outer_2d(grow = 0) {
+    rounded_rect(skirt_outer_l + 2*grow, skirt_outer_w + 2*grow, skirt_corner_r + grow);
+}
+// Sargens insida
+module skirt_inner_2d() {
+    rounded_rect(2*skirt_inner_half_l, 2*skirt_inner_half_w, skirt_corner_r - skirt_wall);
 }
 
-// Lockskivan. Med sarg är överkanten fasad runt om.
-module lid_deck() {
-    c = lid_skirt ? hole_chamfer : 0;
-    if (c > 0) {
-        linear_extrude(lid_t - c) lid_deck_outline();
+// Lockets hela yttre kropp som massiv form, från sargens underkant till
+// översidan. Under huven är den lika stor som sargen, huven är
+// skirt_cap_step större och rundas av upptill. Rundningen börjar
+// 45 grader vid översidan (som ligger mot skrivbordet), så den skrivs ut
+// utan stöd, och blir lodrät edge_arc_h under översidan. Huvens undersida
+// är en vågrät avsats som vetter uppåt i utskriftsläget.
+module lid_outer_solid() {
+    z_step = lid_t - skirt_cap_h;
+    n = 12;
+    // Kroppen under huven
+    translate([0, 0, -skirt_h]) linear_extrude(z_step + skirt_h + eps) skirt_outer_2d(0);
+    // Huvens raka del
+    translate([0, 0, z_step]) linear_extrude(lid_t - edge_arc_h - z_step + eps) skirt_outer_2d(skirt_cap_step);
+    // Rundningen, i n steg
+    for (i = [0:n - 1]) {
+        a0 = 45*i/n;
+        a1 = 45*(i + 1)/n;
         hull() {
-            translate([0, 0, lid_t - c - eps]) linear_extrude(eps) lid_deck_outline();
-            translate([0, 0, lid_t - eps]) linear_extrude(eps) offset(delta = -c) lid_deck_outline();
+            translate([0, 0, lid_t - edge_arc_h + lid_edge_r*sin(a0)])
+                linear_extrude(eps) skirt_outer_2d(skirt_cap_step - lid_edge_r*(1 - cos(a0)));
+            translate([0, 0, lid_t - edge_arc_h + lid_edge_r*sin(a1) - eps])
+                linear_extrude(eps) skirt_outer_2d(skirt_cap_step - lid_edge_r*(1 - cos(a1)));
         }
-    } else linear_extrude(lid_t) lid_deck_outline();
+    }
+}
+
+// Lockskivan, från undersidan (z = 0) till översidan. Med sarg har den
+// huv och rundad överkant. Utan sarg är den en plan skiva.
+module lid_deck() {
+    if (lid_skirt)
+        intersection() {
+            lid_outer_solid();
+            translate([-big/2, -big/2, 0]) cube([big, big, lid_t + 1]);
+        }
+    else linear_extrude(lid_t) lid_outline();
 }
 
 // Urtag i lockskiva och sarg för stolpfötternas rör och grepp. Urtaget
 // börjar strax innanför formens ytterkant och är öppet utåt.
 module lid_post_notches() {
     x_in = pan_body_l/2 + rim_edge_clearance - skirt_notch_clearance;
-    len = skirt_outer_l/2 + 1 - x_in;
+    len = skirt_outer_l/2 + skirt_cap_step + 1 - x_in;
     for (s = [-1, 1])
         translate([s > 0 ? x_in : -x_in - len, -skirt_notch_w/2, -skirt_h - 1])
             cube([len, skirt_notch_w, skirt_h + lid_t + 2]);
@@ -136,28 +195,30 @@ module lid_post_notches() {
 
 // Halva sargen: side = -1 ger allt till vänster om x0, side = 1 allt till höger
 module skirt_half_space(side, x0) {
-    len = skirt_outer_l/2 + 1;
-    translate([side > 0 ? x0 : x0 - len, -skirt_outer_w/2 - 1, -skirt_h - 1])
-        cube([len, skirt_outer_w + 2, skirt_h + 2]);
+    len = skirt_outer_l/2 + skirt_cap_step + 1;
+    translate([side > 0 ? x0 : x0 - len, -skirt_outer_w/2 - skirt_cap_step - 1, -skirt_h - 1])
+        cube([len, skirt_outer_w + 2*skirt_cap_step + 2, skirt_h + 2]);
 }
 
-// Sargen: en vägg som hänger ner från lockskivans ytterkant
+// Sargen: en vägg som hänger ner från lockskivans ytterkant. Den går
+// upp till skivans undersida (z = 0).
 module lid_skirt_wall() {
-    // Underkanten lyfts över stolpfötternas tungor
+    // Underkanten lyfts över stolpfötternas tungor, om de når sargen
     tongue_cut_h = tongue_t + 1 - skirt_floor_gap;
+    tongue_reaches = post_center_x + post_tube_hx + skirt_tongue_margin > skirt_inner_half_l;
     difference() {
         // convexity behövs för att förhandsvisningen ska rita väggen rätt
-        translate([0, 0, -skirt_h])
-            linear_extrude(skirt_h + eps, convexity = 6) difference() {
-                lid_deck_outline();
-                offset(delta = -skirt_wall) lid_deck_outline();
-            }
+        intersection() {
+            lid_outer_solid();
+            translate([-big/2, -big/2, -skirt_h - 1]) cube([big, big, skirt_h + 1 + eps]);
+        }
+        translate([0, 0, -skirt_h - 1]) linear_extrude(skirt_h + 1 + 2*eps, convexity = 6) skirt_inner_2d();
         lid_post_notches();
-        if (tongue_cut_h > 0)
+        if (tongue_reaches && tongue_cut_h > 0)
             for (s = [-1, 1])
-                translate([s > 0 ? skirt_inner_half_l - 1 : -skirt_inner_half_l - skirt_wall - 1,
+                translate([s > 0 ? skirt_inner_half_l - 1 : -skirt_inner_half_l - skirt_wall - skirt_cap_step - 1,
                            -tongue_w/2 - skirt_tongue_margin, -skirt_h - 1])
-                    cube([skirt_wall + 2, tongue_w + 2*skirt_tongue_margin, tongue_cut_h + 1]);
+                    cube([skirt_wall + skirt_cap_step + 2, tongue_w + 2*skirt_tongue_margin, tongue_cut_h + 1]);
     }
 }
 
@@ -174,6 +235,49 @@ module seam_left_region(shift = 0) {
         [shift + seam_reach, -big],
         [-big, -big]
     ]);
+}
+
+// Höger öppning med snett säte. Origo är öppningens mitt, z = 0 är
+// skivans undersida. Sätet lutar 45 grader (1 mm inåt per mm nedåt) från
+// full kontur vid översidan till insert_seat_depth under den, och går sedan
+// rakt ner. Konen börjar 1 mm över översidan så att snittet blir rent.
+module seat_cutter() {
+    top = lid_t + 1;
+    bottom = lid_t - insert_seat_depth;
+    hull() {
+        translate([0, 0, top]) linear_extrude(eps) insert_opening_2d(1);
+        translate([0, 0, bottom]) linear_extrude(eps) insert_opening_2d(-insert_seat_depth);
+    }
+    translate([0, 0, bottom - 1]) linear_extrude(1 + eps) insert_opening_2d(-insert_seat_depth);
+}
+
+// Sätesring: en vägg under skivan som följer sätet och är seat_ring_t
+// tjock vinkelrätt mot det. Den lutar 45 grader inåt och skrivs ut utan
+// stöd. Formen är hela konen utvidgad åt sidan, sätets hål skärs ur efteråt.
+module seat_ring() {
+    hull() {
+        translate([0, 0, 0]) linear_extrude(eps) insert_opening_2d(-lid_t + seat_ring_h);
+        translate([0, 0, -lid_rib_depth]) linear_extrude(eps) insert_opening_2d(-insert_seat_depth + seat_ring_h);
+    }
+}
+
+// Styrklackar i höger öppning: en på framkanten och en på baksidan, i
+// öppningens mitt. Varje klack fyller sätets triangel. Den är jäms med
+// lockets översida, når ner till sätets nederkant och har en lodrät
+// insida. Origo är öppningens mitt.
+module seat_key_lugs() {
+    d = insert_seat_depth;
+    ov = 0.3;   // lite in i locket så att delarna hänger ihop
+    for (s = [-1, 1])
+        translate([0, s*insert_l/2, 0]) scale([1, -s, 1])
+            extrude_x(insert_key_w) polygon([
+                [-ov, lid_t], [d, lid_t], [d, lid_t - d], [d - ov, lid_t - d]
+            ]);
+}
+
+// Gör något i båda öppningarna: höger och spegelbilden till vänster
+module both_openings() {
+    for (m = [0, 1]) mirror([m, 0, 0]) translate([insert_cx, insert_cy, 0]) children();
 }
 
 // Hela locket utan hål och utan delning. z = 0 är skivans undersida
@@ -195,51 +299,53 @@ module lid_solid() {
             // Fogband på båda sidor om skarven
             translate([-seam_band, -big/2, -lid_rib_depth])
                 cube([seam_reach + fit_clearance + 2*seam_band, big, lid_rib_depth + eps]);
-            // Ring runt varje krukhål
-            for (p = pot_positions)
-                translate([p[0], p[1], -lid_rib_depth])
-                    cylinder(d = pot_hole_d + 2*lid_lip_wall, h = lid_rib_depth + eps);
+            // Sätesring runt varje öppning
+            both_openings() seat_ring();
             // Ring runt påfyllnings- och flottörhålet
             for (a = aux_points)
                 translate([a[0], a[1], -lid_rib_depth])
                     cylinder(d = aux_hole_d + 2*lid_lip_wall, h = lid_rib_depth + eps);
             // Ribba på längden genom påfyllnings- och flottörhålet
-            if (aux_auto)
-                translate([-big/2, aux_auto_y - lid_lip_wall/2, -lid_rib_depth])
-                    cube([big, lid_lip_wall, lid_rib_depth + eps]);
-            // Ribbor på tvären mellan krukkolumnerna
-            if (pot_columns > 1)
-                for (i = [0:pot_columns - 2]) {
-                    x = (i - (pot_columns - 2)/2)*pot_px;
-                    if (abs(x) > seam_reach + 2*seam_band)
-                        translate([x - lid_lip_wall/2, -big/2, -lid_rib_depth])
-                            cube([lid_lip_wall, big, lid_rib_depth + eps]);
-                }
+            translate([-big/2, aux_y - lid_lip_wall/2, -lid_rib_depth])
+                cube([big, lid_lip_wall, lid_rib_depth + eps]);
         }
     }
+    // Ribbor längs urtagets kanter. Skivan är en hylla här, utanför formen
+    if (lid_skirt)
+        for (sx = [-1, 1], sy = [-1, 1])
+            translate([sx > 0 ? pan_body_l/2 + 0.5 : -skirt_inner_half_l - 1,
+                       sy > 0 ? skirt_notch_w/2 : -skirt_notch_w/2 - lid_lip_wall, -lid_rib_depth])
+                cube([skirt_inner_half_l - pan_body_l/2 + 0.5, lid_lip_wall, lid_rib_depth + eps]);
 }
 
-// Alla hål genom locket. Överkanten fasas, det ger krukans krage
-// en sned yta att sitta mot.
+// Alla hål genom locket: öppningarna med säte samt påfyllnings- och
+// flottörhålet. Överkanten på de runda hålen fasas, det ger propp och
+// flottörhållare en sned yta att sitta mot.
 module lid_holes() {
     module hole(d) {
         translate([0, 0, -lid_rib_depth - 1]) cylinder(d = d, h = lid_rib_depth + lid_t + 2);
         translate([0, 0, lid_t - hole_chamfer])
             cylinder(d1 = d, d2 = d + 2*hole_chamfer + 2*eps, h = hole_chamfer + eps);
     }
-    for (p = pot_positions) translate([p[0], p[1], 0]) hole(pot_hole_d);
+    both_openings() seat_cutter();
     for (a = aux_points) translate([a[0], a[1], 0]) hole(aux_hole_d);
+}
+
+// Locket med hål, urtag och klackar, före delningen
+module lid_body() {
+    difference() {
+        lid_solid();
+        lid_holes();
+        if (lid_skirt) lid_post_notches();
+    }
+    both_openings() seat_key_lugs();
 }
 
 // Vänster och höger halva i bruksläge. Sargen delas rakt av vid
 // skarven, i linje med skarven på lockets översida.
 module lid_left() {
     intersection() {
-        difference() {
-            lid_solid();
-            lid_holes();
-            if (lid_skirt) lid_post_notches();
-        }
+        lid_body();
         seam_left_region(0);
     }
     if (lid_skirt)
@@ -250,9 +356,7 @@ module lid_left() {
 }
 module lid_right() {
     difference() {
-        lid_solid();
-        lid_holes();
-        if (lid_skirt) lid_post_notches();
+        lid_body();
         seam_left_region(fit_clearance);
     }
     if (lid_skirt)

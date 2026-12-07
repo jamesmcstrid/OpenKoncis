@@ -77,7 +77,9 @@ if [ "$WHAT" = "all" ] || [ "$WHAT" = "stl" ]; then
     stl lid_right           lid.scad -D 'lid_part="right"'
     stl fill_plug           lid.scad -D 'lid_part="plug"'
     stl float_cup           lid.scad -D 'lid_part="float_cup"'
-    stl net_pot             net_pot.scad
+    stl insert_trough       insert.scad -D 'insert_part="trough"'
+    stl insert_round        insert.scad -D 'insert_part="round"'
+    stl post_collar         post_collar.scad
     stl electronics_box     electronics_box.scad -D 'box_part="tray"'
     stl electronics_box_lid electronics_box.scad -D 'box_part="lid"'
     stl cable_clip          cable_clip.scad
@@ -92,7 +94,9 @@ if [ "$WHAT" = "all" ] || [ "$WHAT" = "png" ]; then
     png lid_right       lid.scad             45,0,30   -D 'lid_part="right"'
     png fill_plug       lid.scad             60,0,25   -D 'lid_part="plug"'
     png float_cup       lid.scad             55,0,25   -D 'lid_part="float_cup"'
-    png net_pot         net_pot.scad         62,0,25
+    png insert_trough   insert.scad          50,0,25   -D 'insert_part="trough"'
+    png insert_round    insert.scad          50,0,25   -D 'insert_part="round"'
+    png post_collar     post_collar.scad     62,0,215
     png electronics_box electronics_box.scad 50,0,205  -D 'box_part="both"'
     png cable_clip      cable_clip.scad      45,0,25
 

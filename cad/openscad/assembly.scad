@@ -2,7 +2,8 @@
 // OpenKoncis - Sammanställning (inte för utskrift)
 //
 // Ställer alla delar på en ritad form med stolpar, LED-list,
-// handtag och flottörbrytare. Används för översiktsbilden och för att
+// handtag och flottörbrytare. Insatserna (rund kruka eller två tråg)
+// väljs per lockhalva. Används för översiktsbilden och för att
 // se att delarna inte krockar. Formen och handtagen är ritade efter
 // måtten i config.scad.
 // =====================================================================
@@ -11,7 +12,8 @@ include <config.scad>
 include <post_mount.scad>
 include <lamp_bracket.scad>
 include <lid.scad>
-include <net_pot.scad>
+include <insert.scad>
+include <post_collar.scad>
 include <electronics_box.scad>
 include <cable_clip.scad>
 
@@ -20,8 +22,10 @@ include <cable_clip.scad>
 show_pan = true;
 // Visa locket med propp och flottörhållare
 show_lid = true;
-// Visa nätkrukorna
-show_pots = true;
+// Visa insatserna
+show_inserts = true;
+// Visa stolpkragarna
+show_collars = true;
 // Visa lampfästen och LED-list
 show_lamp = true;
 // Visa elektronikbox och kabelklämmor
@@ -30,6 +34,12 @@ show_box = true;
 water_level = 0;
 // Skär bort främre halvan för att se in i formen
 cutaway = false;
+
+/* [Insatser] */
+// Insats i vänster öppning
+left_insert = "round"; // [round:Rund kruka på platta, troughs:Två smala tråg]
+// Insats i höger öppning
+right_insert = "troughs"; // [round:Rund kruka på platta, troughs:Två smala tråg]
 
 /* [Hidden] */
 is_main_part = false;
@@ -115,6 +125,24 @@ function float_mount_z() = float_drop >= 0 ? -float_drop : float_cup_z() - 2.4;
 // Lampfästenas överkant
 lamp_top_z = lid_top_z + lamp_height + lamp_thickness + shield_top;
 
+// Så här tas en lockhalva av: lyft den rakt upp tills sargens underkant
+// är över stödvingen vid urtagets kant, luta upp kanten i skarven så att
+// sargen går fri från den andra halvan, och dra halvan in mot mitten tills
+// stolpen har lämnat urtaget. Stolpkragen ligger kvar på locket och följer
+// med upp längs stolpen. Locket och kragen kommer då in under
+// elektronikboxen, därför måste boxen sitta högt nog.
+// Stödvingens höjd vid urtagets kant (samma form som i post_mount.scad)
+fin_grip_top = min(post_h, rim_top_z + 8);
+fin_knee_z = min(fin_grip_top - 6, tongue_t + 42);
+fin_edge_y = skirt_notch_w/2;
+fin_z_at_notch = fin_edge_y <= hook_w/2 ? fin_grip_top
+               : max(tongue_t, tongue_t + ((tongue_w - 10)/2 - fin_edge_y)/((tongue_w - 10)/2 - hook_w/2)*(fin_knee_z - tongue_t));
+// Hur högt locket måste lyftas (mm) och hur mycket luft som blir kvar under
+// boxen. Stolpkragen ligger kvar på locket och följer med upp, så den
+// ska också få plats under boxen.
+lock_lift = lid_skirt ? fin_z_at_notch + 0.5 - skirt_floor_gap : lid_lip_depth + 1;
+lock_lift_window = (post_h + box_mount_gap) - (lid_top_z + lock_lift) - boot_h;
+
 module place_post(side) {
     translate([side*post_center_x, 0, 0]) rotate([0, 0, side > 0 ? 0 : 180]) children();
 }
@@ -149,10 +177,14 @@ module assembly() {
             color("dimgray") translate([0, 0, float_mount_z()]) mock_float_switch();
         }
     }
-    // Nätkrukor
-    if (show_pots) color("seagreen")
-        for (p = pot_positions)
-            translate([p[0], p[1], lid_top_z - pot_depth]) net_pot();
+    // Insatser. Vänster öppning är spegelbilden av höger.
+    if (show_inserts) color("seagreen") {
+        translate([insert_cx, insert_cy, lid_top_z]) insert_set(right_insert);
+        mirror([1, 0, 0]) translate([insert_cx, insert_cy, lid_top_z]) insert_set(left_insert);
+    }
+    // Stolpkragar: glider ner över stolpen och vilar på locket
+    if (show_collars) color("darkorange")
+        for (side = [-1, 1]) place_post(side) translate([0, 0, lid_top_z]) post_collar();
     // Lampfästen och LED-list
     if (show_lamp) {
         color("darkorange") {
@@ -165,9 +197,9 @@ module assembly() {
     // Elektronikbox och kabelklämmor på höger stolpe
     if (show_box) {
         box_x = post_center_x + box_back_offset;
-        // Boxen sitter lågt, strax ovanför stolpfoten, så att lampfästet
-        // kan sänkas så långt som möjligt. 30 mm luft för kablarna.
-        box_z = post_h + 30 + box_outer_l/2;
+        // Boxen sitter box_mount_gap över stolpfoten. Locket lyfts under den
+        // när en halva tas av, se lock_lift_window.
+        box_z = post_h + box_mount_gap + box_outer_l/2;
         color("darkorange") translate([box_x, 0, box_z]) rotate([0, 0, 180]) rotate([0, -90, 0]) {
             electronics_box();
             translate([0, 0, box_outer_h + box_lid_t]) rotate([180, 0, 0]) electronics_box_lid();
@@ -179,6 +211,15 @@ module assembly() {
 
 if (draw_assembly) {
     lid_checks();
+    insert_checks();
+    boot_checks();
+    if (lock_lift_window >= 3)
+        echo(str("Lockhalva av: lyft ", lock_lift, " mm, sedan in mot mitten. Fritt utrymme mellan stolpkragen och boxen: ",
+                 lock_lift_window, " mm."));
+    else
+        echo(str("Obs: boxen sitter så lågt att höger lockhalva inte går att ta av med stolpen på plats. ",
+                 "Halvan ska lyftas ", lock_lift, " mm med stolpkragen ovanpå, och det fattas ", 3 - lock_lift_window,
+                 " mm under boxen. Lyft stolparna ur fötterna först, eller öka box_mount_gap."));
     if (cutaway)
         difference() {
             assembly();

@@ -15,8 +15,9 @@ Projektet är öppet: koden, kopplingsschemat och CAD-filerna får du använda, 
 - **Växtlampa med dimmer.** En LED-lampa på 5 V dimras steglöst och flimmerfritt.
 - **Ljusschema.** Tänds och släcks vid tider du väljer, med soluppgång och solnedgång på till exempel 15 minuter.
 - **Tre odlingslägen.** *Normal* för full tillväxt, *Slow Mode* med svagare ljus och kortare dag när örterna växer för fort eller du reser bort, och *Av*.
-- **Självbevattning.** Sex nätkrukor hänger i locket ned i vattentanken. En veke i varje kruka suger upp vatten.
-- **Formen syns inte.** Locket har en sarg som hänger ner runt ugnsformen, och krukorna har en kant som sticker upp över locket.
+- **Självbevattning.** Insatserna hänger i locket ned i vattentanken, och vekar suger upp vatten till dem.
+- **Utbytbara insatser.** Varje lockhalva har en öppning för två smala tråg eller en rund kruka. Insatserna lyfts rakt upp och går att byta fritt.
+- **Formen syns inte.** Locket har en sarg med rundad kant som hänger ner runt ugnsformen och stolpfötterna.
 - **Stolpar av en gardinskena.** Lampan sitter på två bitar av en gardinskena i aluminium från IKEA, och sladden ligger gömd i skenans kanal.
 - **Vattenlarm.** En flottör känner av nivån. Mobilen får en notis när det är dags att fylla på, med daglig påminnelse och tysta timmar på natten.
 - **Tål avbrott.** Är Home Assistant eller WiFi nere behåller lampan sitt läge, och schemat rättar till den när kontakten är tillbaka. Efter ett strömavbrott återgår lampan till det den gjorde.
@@ -160,7 +161,7 @@ Paketet lägger till hjälparna för tiderna (`input_datetime.openkoncis_…`), 
 | Pushnotisen | Inte testad. Den kräver en riktig mobil med Home Assistant-appen. |
 | Dashboard-kortet | Inte provat i ett riktigt gränssnitt. Det använder bara standardkort. |
 | Kopplingen | Framtagen från datablad och säljarnas uppgifter. Inte byggd än. |
-| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel. Provbitarna är utskrivna och provade: stolpfotens grepp och lockets hörn passar mot formen, och hålet för stolpen har gjorts trängre efter provet. De stora delarna är inte utskrivna än. Se [`cad/README.md`](cad/README.md). |
+| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel. Provbitarna är utskrivna och provade: stolpfotens grepp och lockets hörn passar mot formen, och hålet för stolpen har gjorts trängre efter provet. Locket, insatserna och stolpkragarna är omritade efter provet. De stora delarna är inte utskrivna än. Se [`cad/README.md`](cad/README.md). |
 
 Hittar du något som inte stämmer när du bygger: skriv ett ärende på GitHub, så rättar vi.
 
@@ -197,7 +198,7 @@ OpenKoncis/
 - Engelsk översättning av dokumentation och entitetsnamn
 - Temperatur, luftfuktighet och ljussensor via I2C
 - Lampan dämpas när solen lyser in
-- Täcklock för krukhål som inte används
+- Täcklock för en öppning som inte används
 - Nivåmärken eller mätsticka för tanken
 - Ett stativ där formen går att lyfta ur utan att plocka isär något
 - STEP-filer för den som vill ändra delarna i ett vanligt CAD-program

@@ -1,14 +1,13 @@
 // =====================================================================
 // OpenKoncis - Provbit (skriv ut den här först)
 //
-// Fyra små bitar som provar de osäkra passningarna innan du skriver ut
+// Tre små bitar som provar de osäkra passningarna innan du skriver ut
 // de stora delarna. Se "Provpassning" i cad/README.md.
 //
 //   1. Kantmall: stolpfotens profil som en tunn skiva. Provar höjden,
 //      greppet om formens kant och att det går fritt från handtaget.
 //   2. Stolpring: provar hålet för stolpen (gardinskena eller rundstav).
 //   3. Lockhörn: provar lockets hörnradie och styrkant mot formen.
-//   4. Krukring: provar krukhålets diameter mot en köpt nätkruka.
 //
 // Utskrift: precis som den visas. Inget stöd.
 // =====================================================================
@@ -19,7 +18,7 @@ include <lid.scad>
 
 /* [Del] */
 // Vilken provbit som visas
-fit_part = "all"; // [all:Alla fyra, gauge:Kantmall, post:Stolpring, corner:Lockhörn, pot:Krukring]
+fit_part = "all"; // [all:Alla tre, gauge:Kantmall, post:Stolpring, corner:Lockhörn]
 
 /* [Hidden] */
 is_main_part = false;
@@ -77,26 +76,14 @@ module fit_lid_corner() {
             }
 }
 
-// 4. Krukring med lockets håldiameter och fasning. Fasningen ligger
-// nedåt vid utskrift, vänd ringen när du provar.
-module fit_pot_ring() {
-    difference() {
-        cylinder(d = pot_hole_d + 6, h = lid_t);
-        translate([0, 0, -1]) cylinder(d = pot_hole_d, h = lid_t + 2);
-        translate([0, 0, -eps]) cylinder(d1 = pot_hole_d + 2*hole_chamfer, d2 = pot_hole_d, h = hole_chamfer);
-    }
-}
-
 gauge_w = 10 + fit_gauge_pillar + (pan_body_l/2 - pan_bottom_half_l) + max(handle_clearance, post_gap);
-ring_c = [gauge_w + 8 + pot_hole_d/2 + 3, pot_hole_d/2 + 3];
+ring_c = [gauge_w + 8 + post_hx + 5, post_hy + 5];
 
 if (fit_part == "gauge") fit_rim_gauge();
 else if (fit_part == "post") fit_post_ring();
 else if (fit_part == "corner") fit_lid_corner();
-else if (fit_part == "pot") fit_pot_ring();
 else {
     fit_rim_gauge();
-    translate([ring_c[0], ring_c[1], 0]) fit_pot_ring();
     translate([ring_c[0], ring_c[1], 0]) fit_post_ring();
-    translate([gauge_w + 8, pot_hole_d + 14, 0]) fit_lid_corner();
+    translate([gauge_w + 8, 2*ring_c[1] + 14, 0]) fit_lid_corner();
 }

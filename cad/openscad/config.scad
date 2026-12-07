@@ -31,7 +31,7 @@ rim_bead_d = 2.5;
 pan_wall_inset = 10; // MÄT!
 // Plåtens tjocklek, används bara för ritningen av formen (MÄT!)
 pan_sheet_t = 0.7; // MÄT!
-// Hur mycket den präglade rutan mitt i botten är upphöjd invändigt. Krukor, flottör och påfyllning sitter över rutan. Uppskattat (MÄT!)
+// Hur mycket den präglade rutan mitt i botten är upphöjd invändigt. Insatser, flottör och påfyllning sitter över rutan. Uppskattat (MÄT!)
 pan_bottom_emboss = 1.5; // MÄT!
 
 /* [Handtag på kortsidorna] */
@@ -148,24 +148,10 @@ lid_lip_clearance = 3;
 lid_lip_depth = 5;
 // Styrkantens och ribbornas tjocklek
 lid_lip_wall = 2;
-// Antal krukhål på längden
-pot_columns = 3; // [1:4]
-// Antal krukhål på bredden
-pot_rows = 2; // [1:3]
-// Krukhålens diameter. Ändra den här om köpta nätkrukor inte passar
-pot_hole_d = 52;
-// Avstånd mellan hålen på längden, 0 betyder jämn fördelning
-pot_pitch_x = 0;
-// Avstånd mellan hålen på bredden, 0 betyder jämn fördelning
-pot_pitch_y = 0;
+// Radie på lockets rundade överkant. Rundningen börjar på 45 grader vid översidan, som ligger mot skrivbordet vid utskrift
+lid_edge_r = 6;
 // Diameter på påfyllningshålet och flottörhålet
 aux_hole_d = 32;
-// Placera påfyllning och flottör automatiskt mellan krukorna
-aux_auto = true;
-// Påfyllningshålets läge [x, y] från lockets mitt när aux_auto är avstängt
-fill_pos = [-39, 0];
-// Flottörhålets läge [x, y] från lockets mitt när aux_auto är avstängt
-float_pos = [39, 0];
 // Kragens bredd på propp och flottörhållare
 aux_rim_w = 4;
 // Hur djupt proppen går ner under lockets undersida
@@ -182,14 +168,18 @@ lid_skirt = true;
 skirt_wall = 2;
 // Spalt mellan sargens insida och formens kant på långsidorna
 skirt_clearance = 1.5;
-// Spalt mellan sargens insida och stolpfotens stödvingar på kortsidorna. Här ska ett buntband få plats
-skirt_post_clearance = 2.5;
+// Hur långt innanför sargens utsida som stolpfotens rör ligger. Foten står då inne i sargen och urtaget är en ficka i kortsidan
+post_recess = 5;
+// Höjden på huven överst på sargen, räknat nedåt från lockets översida
+skirt_cap_h = 12;
+// Så mycket större är huven än sargen under den, runt om. 0 ger ingen kant
+skirt_cap_step = 0.8;
 // Spalt mellan sargens underkant och bänkskivan. Locket ska vila på formens kant, inte på sargen
 skirt_floor_gap = 2;
 // Sargens yttre hörnradie
 skirt_corner_r = 25;
 // Spalt runt stolpfoten i lockets urtag
-skirt_notch_clearance = 1;
+skirt_notch_clearance = 0.6;
 
 /* [Flottörbrytare] */
 // Hål för flottörbrytarens gängade hals (M10)
@@ -203,25 +193,77 @@ float_drop = -4; // [-20:1:20]
 // Uppskattat avstånd från brytarens underkant upp till vattenytan när den larmar. Prova i ett glas vatten
 float_trip_from_end = 25;
 
-/* [Nätkruka] */
-// Krukans djup under lockets översida
-pot_depth = 36;
-// Hur högt krukans kant sticker upp över locket. 0 ger en låg krage
-pot_collar_h = 20;
-// Krukans bottendiameter
-pot_bottom_d = 36;
-// Krukans godstjocklek
-pot_wall = 1.6;
-// Krukans bottentjocklek
-pot_floor_t = 1.6;
-// Kragens bredd utanför hålet
-pot_rim_w = 5;
-// Antal rotslitsar i väggen
-pot_slots = 12;
+/* [Insatser (tråg och rund kruka)] */
+// Öppningens bredd, mätt från skarven mitt i locket ut mot stolpen. Två tråg delar på bredden, eller en rund kruka fyller den
+insert_w = 107;
+// Öppningens längd från framkant till baksida
+insert_l = 125;
+// Öppningens hörnradie upptill
+insert_r = 14;
+// Avstånd från skarven mitt i locket till öppningens kant
+insert_seam_margin = 8;
+// Avstånd från styrkantens insida till öppningens baksida
+insert_back_margin = 2.5;
+// Spalt runt plattan vid lockets översida
+insert_gap = 0.35;
+// Hur långt plattan sticker upp över locket
+insert_lip = 0.8;
+// Radie på den rundade foten där kragen möter plattan
+insert_flare = 5;
+// Kragens överkant över lockets översida
+insert_collar_h = 20;
+// Djup från lockets översida ner till insatsens botten
+insert_depth = 36;
+// Godstjocklek i insatsens kropp under locket
+insert_wall = 1.6;
+// Godstjocklek i kragen ovanför locket
+insert_collar_wall = 2.3;
+// Insatsens bottentjocklek
+insert_floor_t = 1.6;
 // Rotslitsarnas bredd
-pot_slot_w = 4;
+insert_slot_w = 2;
+// Avstånd mellan rotslitsarna i tråget
+insert_slot_pitch = 12;
+// Antal rotslitsar i den runda krukan (varje slits går tvärs genom krukan)
+insert_round_slots = 12;
+// Styrklackens bredd. Klackarna i locket håller tråget på plats
+insert_key_w = 3;
+// Spel mellan styrklack och urtag i insatsen
+insert_key_clearance = 0.3;
+// Spalt mellan de två trågen
+insert_twin_gap = 0.4;
+// Avstånd mellan trågets krage (med fot) och plattans kant
+insert_foot_margin = 1.5;
+// Spel mellan insatsens kropp och öppningens underkant när insatsen lyfts ur. Kroppen smalnar av så här mycket innanför öppningen
+insert_body_clearance = 1;
+// Hur mycket kroppen smalnar per sida från sätets underkant ner till botten. Lite släpp gör det lättare att få ur rotklumpen
+insert_draft = 1.5;
 // Hål i botten för veken
 wick_hole_d = 8;
+
+/* [Stolpkrage] */
+// Radie på den rundade foten på kragen
+boot_flare = 7;
+// Höjd på det raka stycket längst ner innan foten rundas
+boot_lip = 0.8;
+// Godstjocklek runt stolpfotens hålrum
+boot_wall = 2;
+// Godstjocklek bakom hålrummet, på den plana baksidan
+boot_back_wall = 1.6;
+// Godstjocklek i halsen runt stolpen
+boot_neck_wall = 2.4;
+// Kragens totala höjd över lockets översida
+boot_h = 25;
+// Höjd där axeln börjar smalna av mot halsen
+boot_neck_start = 23;
+// Spel mellan hålrummet och stolpfotens rör och grepp, åt sidorna och framåt
+boot_clearance = 0.6;
+// Spel mellan hålrummets baksida och rörets ytterkant
+boot_back_clearance = 0.3;
+// Spel mellan hålrummets tak och rörets överkant
+boot_roof_gap = 0.5;
+// Kragens yttre hörnradie. Håll den låg så att väggen i hörnen inte blir tunn
+boot_corner_r = 2.5;
 
 /* [Elektronikbox] */
 // ESP32-kortets längd (30 stift: 51,5 mm, 38 stift: 54,4 mm)
@@ -244,6 +286,8 @@ box_end_margin = 8;
 box_wall = 2;
 // Boxens bottentjocklek, rymmer spåret för rundstaven
 box_floor = 3.6;
+// Fritt avstånd mellan stolpfotens överkant och boxens underkant. Med 60 mm går höger lockhalva att lyfta av under boxen med stolpkragen ovanpå. Med 30 mm kan lampan sänkas 3 cm längre, men då måste stolparna lyftas ur fötterna innan lockhalvan går av
+box_mount_gap = 60;
 // Spårets djup i boxens baksida
 box_groove_d = 2.2;
 // Lockets tjocklek
@@ -331,33 +375,37 @@ collar_hy = post_hy + collar_wall;
 shield_w = lamp_width + 2*tie_gap + 2*shield_wall;
 shield_h = shield_top + lamp_thickness + shield_skirt;
 
-// Krukhålens lägen
-pot_px = pot_pitch_x > 0 ? pot_pitch_x : pan_opening_l/pot_columns;
-pot_py = pot_pitch_y > 0 ? pot_pitch_y : pan_opening_w/pot_rows;
-pot_positions = [
-    for (i = [0:pot_columns - 1], j = [0:pot_rows - 1])
-        [(i - (pot_columns - 1)/2)*pot_px, (j - (pot_rows - 1)/2)*pot_py]
-];
-pot_rim_d = pot_hole_d + 2*pot_rim_w;
+// Lockets öppningar för insatserna. Höger öppning räknas från skarven,
+// vänster är spegelbilden. Origo för öppningen är dess mitt.
+// Ribborna och sätet under skivan går lika djupt som styrkanten
+lid_rib_depth = lid_lip_depth;
+// Styrkantens insida
+lip_inner_l = pan_opening_l/2 - lid_lip_clearance - lid_lip_wall;
+lip_inner_w = pan_opening_w/2 - lid_lip_clearance - lid_lip_wall;
+insert_cx = insert_seam_margin + insert_w/2;
+insert_y_back = lip_inner_w - insert_back_margin;
+insert_y_front = insert_y_back - insert_l;
+insert_cy = (insert_y_back + insert_y_front)/2;
+// Sätets djup: från lockets översida till sätets nedre kant (45 grader)
+insert_seat_depth = lid_t + lid_rib_depth;
 
-// Påfyllning och flottör hamnar i de fria ytorna mellan fyra krukor,
-// aldrig på skarven mitt i locket.
-aux_auto_x = pot_columns == 1 ? pan_opening_l/4
-           : pot_columns == 2 ? aux_hole_d/2 + 10
-           : pot_columns % 2 == 1 ? pot_px/2
-           : pot_px;
-aux_auto_y = pot_rows == 1 ? pan_opening_w/4
-           : pot_rows % 2 == 0 ? 0
-           : pot_py/2;
-fill_xy = aux_auto ? [-aux_auto_x, aux_auto_y] : fill_pos;
-float_xy = aux_auto ? [aux_auto_x, aux_auto_y] : float_pos;
+// Lockets rundade överkant: rundningen börjar 45 grader vid översidan.
+// Höjd under översidan där den blir lodrät, och inbuktning vid översidan
+edge_arc_h = lid_edge_r*sin(45);
+edge_top_inset = lid_edge_r*(1 - cos(45));
+
+// Påfyllning och flottör ligger i remsan framför öppningarna, mitt
+// emellan styrkanten och öppningens framkant
+aux_y = (insert_y_front - lip_inner_w)/2;
+fill_xy = [-insert_cx, aux_y];
+float_xy = [insert_cx, aux_y];
 aux_body_d = aux_hole_d - 2*fit_clearance;
 aux_rim_d = aux_hole_d + 2*aux_rim_w;
 aux_wall = 1.6;
 
-// Sargen går utanför stolpfötternas stödvingar. Rören sticker ut
-// genom ett urtag i varje kortsida.
-skirt_inner_half_l = post_center_x + fin_t/2 + skirt_post_clearance;
+// Sargen går utanför stolpfötternas rör, post_recess mm innanför
+// sargens utsida. Rören står i ett urtag i varje kortsida.
+skirt_inner_half_l = post_center_x + post_tube_hx + post_recess - skirt_wall;
 skirt_inner_half_w = pan_body_w/2 + skirt_clearance;
 skirt_outer_l = 2*(skirt_inner_half_l + skirt_wall);
 skirt_outer_w = 2*(skirt_inner_half_w + skirt_wall);
@@ -394,6 +442,14 @@ box_back_offset = post_is_rail ? rail_long/2
 module rounded_rect(l, w, r) {
     rr = max(0.1, min(r, l/2 - 0.05, w/2 - 0.05));
     offset(r = rr) square([l - 2*rr, w - 2*rr], center = true);
+}
+
+// Insatsöppningens kontur, centrerad kring origo. grow < 0 krymper den.
+// Ett negativt grow på d mm ger sätets kontur d mm under översidan.
+// När hörnradien tagit slut blir hörnen skarpa.
+module insert_opening_2d(grow = 0) {
+    if (insert_r + grow > 0.1) rounded_rect(insert_w + 2*grow, insert_l + 2*grow, insert_r + grow);
+    else square([insert_w + 2*grow, insert_l + 2*grow], center = true);
 }
 
 // Hålet för stolpen sett uppifrån, med spel. grow gör hålet större.
@@ -435,8 +491,7 @@ module extrude_x(length) {
     rotate([90, 0, 90]) linear_extrude(height = length, center = true) children();
 }
 
-// Kopp med utvikt krage, används till nätkruka, propp och
-// flottörhållare. Kragen lutar 45 grader och skrivs ut utan stöd.
+// Kopp med utvikt krage, används till propp och flottörhållare. Kragen lutar 45 grader och skrivs ut utan stöd.
 // Koppen står med botten mot skrivbordet.
 //   d_bottom  ytterdiameter i botten
 //   d_top     ytterdiameter där kragen börjar
