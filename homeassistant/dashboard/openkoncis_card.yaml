@@ -1,0 +1,114 @@
+# =============================================================================
+#  OpenKoncis – kort för Home Assistants dashboard
+#
+#  Projekt:  https://github.com/jamesmcstrid/OpenKoncis
+#  Licens:   MIT
+#
+#  Kortet använder bara standardkort. Inget behöver installeras.
+#
+#  Så lägger du in det:
+#    1. Öppna din dashboard och välj Redigera.
+#    2. Lägg till kort, bläddra längst ned och välj "Manuellt".
+#    3. Klistra in allt från raden "type: vertical-stack" och nedåt.
+#
+#  Kortet räknar med att enheten heter "openkoncis" och att paketet
+#  openkoncis_package.yaml är installerat. Har du döpt om enheten: sök efter
+#  "openkoncis_" och rätta namnen. Vill du klara dig utan paketet tar du bort
+#  rutan "Senast påfyllt" och avsnittet "Schema".
+#
+#  Tips på förbättringar står längst ned i filen.
+# =============================================================================
+
+type: vertical-stack
+cards:
+  # --- Varning när vattnet håller på att ta slut (visas bara då) -------------
+  - type: conditional
+    conditions:
+      - condition: state
+        entity: binary_sensor.openkoncis_lag_vattenniva
+        state: "on"
+    card:
+      type: markdown
+      content: >-
+        <ha-alert alert-type="warning" title="Dags att fylla på vatten">
+        Vattennivån i tanken är låg.
+        </ha-alert>
+
+  # --- Lampan: av/på och dimmer ----------------------------------------------
+  - type: tile
+    entity: light.openkoncis_vaxtlampa
+    name: Växtlampa
+    icon: mdi:sprout
+    color: amber
+    features:
+      - type: light-brightness
+
+  # --- Odlingsläge: Normal, Slow Mode eller Av -------------------------------
+  - type: tile
+    entity: select.openkoncis_odlingslage
+    name: Odlingsläge
+    icon: mdi:leaf
+    color: green
+    features:
+      - type: select-options
+
+  # --- Vatten ----------------------------------------------------------------
+  - type: grid
+    columns: 2
+    square: false
+    cards:
+      - type: tile
+        entity: binary_sensor.openkoncis_lag_vattenniva
+        name: Vattennivå
+        icon: mdi:water
+        color: red
+      - type: tile
+        entity: sensor.openkoncis_senast_pafyllt
+        name: Senast påfyllt
+        icon: mdi:watering-can
+        color: blue
+
+  # --- Schema och ljusstyrka -------------------------------------------------
+  - type: entities
+    title: Schema
+    show_header_toggle: false
+    entities:
+      - entity: sensor.openkoncis_ljustimmar_per_dygn
+        name: Ljus per dygn i aktuellt läge
+      - type: section
+        label: Normal
+      - entity: input_datetime.openkoncis_tandtid_normal
+        name: Tänds
+      - entity: input_datetime.openkoncis_slacktid_normal
+        name: Släcks
+      - entity: number.openkoncis_ljusstyrka_normal
+        name: Ljusstyrka
+      - type: section
+        label: Slow Mode
+      - entity: input_datetime.openkoncis_tandtid_slow
+        name: Tänds
+      - entity: input_datetime.openkoncis_slacktid_slow
+        name: Släcks
+      - entity: number.openkoncis_ljusstyrka_slow_mode
+        name: Ljusstyrka
+
+# =============================================================================
+#  Tips på förbättringar
+#
+#  Allt nedan är frivilligt. Korten installeras via HACS (hacs.xyz).
+#
+#  - Mushroom (piitaya/lovelace-mushroom): rundare och luftigare kort.
+#    "mushroom-light-card" och "mushroom-select-card" ersätter de två
+#    tile-korten ovan rakt av.
+#  - mini-graph-card (kalkih/mini-graph-card): en liten kurva över lampans
+#    ljusstyrka det senaste dygnet. Då ser du soluppgången och solnedgången.
+#  - Lägg kortet i en egen vy av typen "Sections" om du vill ha plats för
+#    fler sensorer bredvid, till exempel temperatur och luftfuktighet när du
+#    har kopplat in en I2C-sensor.
+#  - Byt "color" på korten för att passa ditt tema. Giltiga värden är bland
+#    annat green, amber, blue, red, teal och primary.
+#  - Ett kort av typen "history-graph" med binary_sensor.openkoncis_lag_vattenniva
+#    visar hur ofta du fyller på.
+#  - Vill du kunna slå av hela schemat från dashboarden: lägg till
+#    automationen som blueprinten skapade som en rad i "Schema"-kortet.
+# =============================================================================

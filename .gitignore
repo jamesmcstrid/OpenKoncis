@@ -1,0 +1,25 @@
+# Hemligheter: lägg aldrig upp WiFi-lösenord eller nycklar
+secrets.yaml
+!secrets.yaml.example
+
+# ESPHome: byggfiler
+.esphome/
+esphome/.esphome/
+*.bin
+*.elf
+
+# OpenSCAD: säkerhetskopior
+*.scad~
+*.bak
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Operativsystem och editorer
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

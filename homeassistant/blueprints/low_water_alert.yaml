@@ -1,0 +1,283 @@
+# =============================================================================
+#  OpenKoncis – blueprint: notis vid låg vattennivå
+#
+#  Projekt:  https://github.com/jamesmcstrid/OpenKoncis
+#  Licens:   MIT
+#
+#  Så fungerar den:
+#    1. Första notisen skickas när nivån har varit låg i X minuter.
+#    2. Under tysta timmar skickas ingenting. Blev nivån låg under natten
+#       kommer notisen när de tysta timmarna är slut.
+#    3. Så länge nivån är låg kommer en påminnelse en gång per dag, vid den
+#       tid du väljer.
+#    4. När du har fyllt på tas notisen bort från mobilen.
+#
+#  Trycker du på "Kör" skickas en testnotis, så att du ser att det fungerar.
+# =============================================================================
+
+blueprint:
+  name: "OpenKoncis – notis vid låg vattennivå"
+  description: >-
+    Skickar en pushnotis till din mobil när vattnet i tanken håller på att ta
+    slut. Påminner en gång per dag tills du har fyllt på, och håller tyst
+    under natten.
+
+
+    Kräver appen Home Assistant Companion på mobilen. Tryck på **Kör** på
+    automationen för att skicka en testnotis.
+  domain: automation
+  author: OpenKoncis
+  source_url: https://github.com/jamesmcstrid/OpenKoncis/blob/main/homeassistant/blueprints/low_water_alert.yaml
+  homeassistant:
+    min_version: 2024.10.0
+  input:
+    water_sensor:
+      name: Vattennivåsensor
+      description: Sensorn "Låg vattennivå" på OpenKoncis-enheten.
+      default: binary_sensor.openkoncis_lag_vattenniva
+      selector:
+        entity:
+          filter:
+            - domain: binary_sensor
+    notify_device:
+      name: Mobil som ska få notisen
+      description: En mobil med appen Home Assistant Companion.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    low_minutes:
+      name: Vänta innan första notisen
+      description: >-
+        Så länge ska nivån ha varit låg innan notisen skickas. Hindrar
+        notiser när du lyfter på locket eller flyttar tanken.
+      default: 10
+      selector:
+        number:
+          min: 0
+          max: 240
+          step: 1
+          unit_of_measurement: min
+          mode: box
+
+    reminder:
+      name: Påminnelse
+      icon: mdi:bell-ring
+      input:
+        reminder_enabled:
+          name: Påminn varje dag tills vattnet är påfyllt
+          default: true
+          selector:
+            boolean:
+        reminder_time:
+          name: Tid för påminnelsen
+          description: >-
+            Välj en tid då du brukar vara i köket. Lägg den utanför de tysta
+            timmarna, annars skickas ingen påminnelse.
+          default: "18:00:00"
+          selector:
+            time:
+
+    quiet_hours:
+      name: Tysta timmar
+      icon: mdi:sleep
+      input:
+        quiet_enabled:
+          name: Skicka inga notiser under tysta timmar
+          default: true
+          selector:
+            boolean:
+        quiet_start:
+          name: Tyst från
+          default: "22:00:00"
+          selector:
+            time:
+        quiet_end:
+          name: Tyst till
+          description: >-
+            Blev nivån låg under de tysta timmarna skickas notisen vid den
+            här tiden.
+          default: "07:00:00"
+          selector:
+            time:
+
+    texts:
+      name: Texter och extra åtgärder
+      icon: mdi:message-text
+      collapsed: true
+      input:
+        notification_title:
+          name: Rubrik
+          default: "OpenKoncis behöver vatten"
+          selector:
+            text:
+        notification_message:
+          name: Text i första notisen
+          default: "Vattennivån är låg. Fyll på tanken så klarar sig örterna."
+          selector:
+            text:
+        reminder_message:
+          name: Text i påminnelsen
+          default: "Vattennivån är fortfarande låg. Kom ihåg att fylla på tanken."
+          selector:
+            text:
+        clear_when_refilled:
+          name: Ta bort notisen när vattnet är påfyllt
+          default: true
+          selector:
+            boolean:
+        extra_actions:
+          name: Extra åtgärder
+          description: >-
+            Körs tillsammans med varje notis. Lägg till exempel in en notis
+            till en mobil till, ett röstmeddelande eller en lampa som blinkar.
+          default: []
+          selector:
+            action:
+
+mode: queued
+max: 5
+max_exceeded: silent
+
+triggers:
+  # Nivån har gått från OK till låg och stannat där. "from: off" gör att
+  # en enhet som bara har varit onåbar en stund inte räknas som nytt larm.
+  - trigger: state
+    entity_id: !input water_sensor
+    from: "off"
+    to: "on"
+    for:
+      minutes: !input low_minutes
+    id: low
+  - trigger: time
+    at: !input reminder_time
+    id: reminder
+  - trigger: time
+    at: !input quiet_end
+    id: quiet_end
+  # Vattnet är påfyllt.
+  - trigger: state
+    entity_id: !input water_sensor
+    from: "on"
+    to: "off"
+    for:
+      minutes: 1
+    id: refilled
+
+variables:
+  sensor_entity: !input water_sensor
+  low_minutes: !input low_minutes
+  reminder_enabled: !input reminder_enabled
+  quiet_enabled: !input quiet_enabled
+  quiet_start: !input quiet_start
+  quiet_end: !input quiet_end
+  clear_when_refilled: !input clear_when_refilled
+
+  # Samma tagg på alla notiser gör att en ny notis ersätter den gamla i
+  # mobilen, och att den går att ta bort när vattnet är påfyllt.
+  notification_tag: "openkoncis_vatten_{{ sensor_entity }}"
+
+  # "manual" när du trycker på Kör i gränssnittet.
+  trigger_id: "{{ trigger.id | default('manual') }}"
+  is_low: "{{ is_state(sensor_entity, 'on') }}"
+
+  # Tidpunkt då nivån blev låg, som sekunder (Unix-tid).
+  low_since: >-
+    {{ as_timestamp(states[sensor_entity].last_changed)
+       if states[sensor_entity] is not none else as_timestamp(now()) }}
+  low_for_minutes: "{{ ((as_timestamp(now()) - low_since) / 60) | int }}"
+
+  # Tysta timmar jämförs som text i formatet TT:MM. Fungerar även när de
+  # går över midnatt, till exempel 22:00–07:00.
+  now_hm: "{{ now().strftime('%H:%M') }}"
+  quiet_start_hm: "{{ (quiet_start | string)[:5] }}"
+  quiet_end_hm: "{{ (quiet_end | string)[:5] }}"
+  in_quiet_hours: >-
+    {{ quiet_enabled and (
+         (quiet_start_hm < quiet_end_hm and quiet_start_hm <= now_hm < quiet_end_hm)
+         or (quiet_start_hm > quiet_end_hm and (now_hm >= quiet_start_hm or now_hm < quiet_end_hm))
+       ) }}
+
+  # Sant när den första notisen skulle ha skickats under de tysta timmar som
+  # just har tagit slut. Används för att skicka den i efterhand.
+  missed_during_quiet: >-
+    {% set due = low_since + (low_minutes | float(0)) * 60 %}
+    {% set start_today = today_at(quiet_start_hm) %}
+    {% set quiet_began = start_today if start_today <= now() else start_today - timedelta(days=1) %}
+    {{ as_timestamp(quiet_began) <= due <= as_timestamp(now()) }}
+
+actions:
+  - choose:
+      # --- Första notisen ----------------------------------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger_id == 'low' and not in_quiet_hours }}"
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            title: !input notification_title
+            message: !input notification_message
+            data:
+              tag: "{{ notification_tag }}"
+          - sequence: !input extra_actions
+
+      # --- Notis som fick vänta till de tysta timmarna var slut --------------
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger_id == 'quiet_end' and quiet_enabled and is_low
+                 and missed_during_quiet }}
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            title: !input notification_title
+            message: !input notification_message
+            data:
+              tag: "{{ notification_tag }}"
+          - sequence: !input extra_actions
+
+      # --- Daglig påminnelse --------------------------------------------------
+      # Skickas inte den första timmen efter att nivån blev låg, så att du
+      # inte får två notiser tätt efter varandra.
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger_id == 'reminder' and reminder_enabled and is_low
+                 and not in_quiet_hours
+                 and low_for_minutes >= [low_minutes | float(0), 60] | max }}
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            title: !input notification_title
+            message: !input reminder_message
+            data:
+              tag: "{{ notification_tag }}"
+          - sequence: !input extra_actions
+
+      # --- Vattnet är påfyllt: ta bort notisen -------------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger_id == 'refilled' and clear_when_refilled }}"
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            message: clear_notification
+            data:
+              tag: "{{ notification_tag }}"
+
+      # --- Testnotis när du trycker på Kör ------------------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger_id == 'manual' }}"
+        sequence:
+          - domain: mobile_app
+            type: notify
+            device_id: !input notify_device
+            title: !input notification_title
+            message: "Testnotis. Så här ser det ut när vattnet behöver fyllas på."
+            data:
+              tag: "{{ notification_tag }}"

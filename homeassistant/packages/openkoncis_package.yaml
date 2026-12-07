@@ -1,0 +1,135 @@
+# =============================================================================
+#  OpenKoncis – paket för Home Assistant
+#
+#  Projekt:  https://github.com/jamesmcstrid/OpenKoncis
+#  Licens:   MIT
+#
+#  Paketet skapar hjälparna som ljusschemat använder, och håller reda på när
+#  du senast fyllde på vatten och hur lång ljusdagen är.
+#
+#  Installation:
+#    1. Lägg filen i mappen /config/packages/ i Home Assistant.
+#    2. Se till att det här står i configuration.yaml (en gång):
+#
+#         homeassistant:
+#           packages: !include_dir_named packages
+#
+#    3. Starta om Home Assistant.
+#
+#  Har du döpt om enheten i ESPHome (device_name eller friendly_name) heter
+#  entiteterna något annat än "openkoncis". Sök då efter "openkoncis_" i
+#  avsnitten "automation" och "template" nedan och rätta namnen.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+#  Hjälpare: tänd- och släcktider
+#
+#  Tiderna har inget "initial"-värde, eftersom det skulle skriva över dina
+#  ändringar vid varje omstart. Standardtiderna sätts i stället en gång av
+#  automationen längre ned.
+# -----------------------------------------------------------------------------
+input_datetime:
+  openkoncis_tandtid_normal:
+    name: OpenKoncis tändtid Normal
+    icon: mdi:weather-sunset-up
+    has_date: false
+    has_time: true
+
+  openkoncis_slacktid_normal:
+    name: OpenKoncis släcktid Normal
+    icon: mdi:weather-sunset-down
+    has_date: false
+    has_time: true
+
+  openkoncis_tandtid_slow:
+    name: OpenKoncis tändtid Slow Mode
+    icon: mdi:weather-sunset-up
+    has_date: false
+    has_time: true
+
+  openkoncis_slacktid_slow:
+    name: OpenKoncis släcktid Slow Mode
+    icon: mdi:weather-sunset-down
+    has_date: false
+    has_time: true
+
+automation:
+  # ---------------------------------------------------------------------------
+  #  Sätter standardtider första gången paketet används.
+  #  Fyra tider som alla står på 00:00 betyder att ingen har ställt in dem än.
+  #    Normal:     07:00–21:00 (14 timmar ljus)
+  #    Slow Mode:  08:00–18:00 (10 timmar ljus)
+  # ---------------------------------------------------------------------------
+  - id: openkoncis_standardtider
+    alias: "OpenKoncis – standardtider vid första start"
+    description: >-
+      Fyller i tänd- och släcktider första gången paketet används. Gör
+      ingenting när du väl har ställt in egna tider.
+    mode: single
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: event
+        event_type: automation_reloaded
+    conditions:
+      - condition: template
+        value_template: >-
+          {{ states('input_datetime.openkoncis_tandtid_normal') == '00:00:00'
+             and states('input_datetime.openkoncis_slacktid_normal') == '00:00:00'
+             and states('input_datetime.openkoncis_tandtid_slow') == '00:00:00'
+             and states('input_datetime.openkoncis_slacktid_slow') == '00:00:00' }}
+    actions:
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.openkoncis_tandtid_normal
+        data:
+          time: "07:00:00"
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.openkoncis_slacktid_normal
+        data:
+          time: "21:00:00"
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.openkoncis_tandtid_slow
+        data:
+          time: "08:00:00"
+      - action: input_datetime.set_datetime
+        target:
+          entity_id: input_datetime.openkoncis_slacktid_slow
+        data:
+          time: "18:00:00"
+
+template:
+  # Tidpunkten då tanken senast fylldes på. Sätts när vattennivån går från
+  # låg till OK och har stannat där i en minut. Värdet överlever omstarter
+  # och är "okänt" tills tanken har fyllts på en första gång. På en dashboard
+  # visas det som "för 3 dagar sedan".
+  - triggers:
+      - trigger: state
+        entity_id: binary_sensor.openkoncis_lag_vattenniva
+        from: "on"
+        to: "off"
+        for:
+          minutes: 1
+    sensor:
+      - name: OpenKoncis senast påfyllt
+        unique_id: openkoncis_senast_pafyllt
+        icon: mdi:watering-can
+        device_class: timestamp
+        state: "{{ now().isoformat() }}"
+
+  - sensor:
+      # Ljusdagens längd i aktuellt odlingsläge.
+      - name: OpenKoncis ljustimmar per dygn
+        unique_id: openkoncis_ljustimmar_per_dygn
+        icon: mdi:sun-clock
+        unit_of_measurement: h
+        state: >-
+          {% set mode = states('select.openkoncis_odlingslage') %}
+          {% set suffix = 'slow' if mode == 'Slow Mode' else 'normal' %}
+          {% set on = state_attr('input_datetime.openkoncis_tandtid_' ~ suffix, 'timestamp') | int(0) %}
+          {% set off = state_attr('input_datetime.openkoncis_slacktid_' ~ suffix, 'timestamp') | int(0) %}
+          {{ 0 if mode == 'Av' else (((off - on) % 86400) / 3600) | round(1) }}
+        availability: >-
+          {{ states('select.openkoncis_odlingslage') not in ['unavailable', 'unknown'] }}

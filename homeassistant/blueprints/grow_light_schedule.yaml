@@ -1,0 +1,360 @@
+# =============================================================================
+#  OpenKoncis – blueprint: ljusschema för växtlampan
+#
+#  Projekt:  https://github.com/jamesmcstrid/OpenKoncis
+#  Licens:   MIT
+#
+#  Så fungerar den:
+#    Varje gång automationen körs räknar den ut vilken fas dygnet är i
+#    (dag, solnedgång eller natt) för aktuellt odlingsläge, och rättar till
+#    lampan efter det. Den minns ingenting mellan körningarna. Därför hamnar
+#    lampan rätt även efter strömavbrott, omstart eller WiFi-avbrott.
+#
+#  Den körs:
+#    - vid tänd- och släcktid för aktuellt läge
+#    - när du byter odlingsläge eller ändrar en tid
+#    - när lampan kommer tillbaka efter att ha varit onåbar
+#    - när Home Assistant startar eller automationerna laddas om
+#    - när du trycker på "Kör" (synkar lampan direkt)
+#
+#  Däremellan rör den inte lampan, så du kan tända, släcka och dimra för
+#  hand. Nästa körning tar tillbaka schemat.
+# =============================================================================
+
+blueprint:
+  name: "OpenKoncis – ljusschema för växtlampa"
+  description: >-
+    Tänder och släcker växtlampan efter ett dygnsschema med mjuk soluppgång
+    och solnedgång. Läget **Normal** och läget **Slow Mode** har var sin
+    tänd- och släcktid och var sin ljusstyrka. I läget **Av** rör schemat
+    inte lampan.
+
+
+    Tiderna ligger i hjälpare (`input_datetime`) så att du kan ändra dem
+    från en dashboard. Hjälparna skapas av paketet
+    `openkoncis_package.yaml`. Har du installerat paketet och inte döpt om
+    enheten är alla fält redan rätt ifyllda.
+
+
+    Lampan rättas till vid tänd- och släcktid, när du byter läge eller
+    ändrar en tid, och efter omstart. Däremellan kan du styra den för hand.
+  domain: automation
+  author: OpenKoncis
+  source_url: https://github.com/jamesmcstrid/OpenKoncis/blob/main/homeassistant/blueprints/grow_light_schedule.yaml
+  homeassistant:
+    min_version: 2024.10.0
+  input:
+    device:
+      name: Enhet
+      icon: mdi:sprout
+      description: Entiteterna från OpenKoncis-enheten (ESPHome).
+      input:
+        grow_light:
+          name: Växtlampa
+          description: Lampan som schemat ska styra.
+          default: light.openkoncis_vaxtlampa
+          selector:
+            entity:
+              filter:
+                - domain: light
+        mode_select:
+          name: Odlingsläge
+          description: Väljaren med lägena Normal, Slow Mode och Av.
+          default: select.openkoncis_odlingslage
+          selector:
+            entity:
+              filter:
+                - domain: select
+                - domain: input_select
+        brightness_normal:
+          name: Ljusstyrka i läget Normal
+          description: Reglaget "Ljusstyrka Normal" på enheten (procent).
+          default: number.openkoncis_ljusstyrka_normal
+          selector:
+            entity:
+              filter:
+                - domain: number
+                - domain: input_number
+        brightness_slow:
+          name: Ljusstyrka i läget Slow Mode
+          description: Reglaget "Ljusstyrka Slow Mode" på enheten (procent).
+          default: number.openkoncis_ljusstyrka_slow_mode
+          selector:
+            entity:
+              filter:
+                - domain: number
+                - domain: input_number
+
+    schedule_normal:
+      name: Schema i läget Normal
+      icon: mdi:white-balance-sunny
+      description: >-
+        Soluppgången börjar vid tändtiden och solnedgången börjar vid
+        släcktiden. Släcktiden får ligga efter midnatt.
+      input:
+        on_time_normal:
+          name: Tändtid
+          default: input_datetime.openkoncis_tandtid_normal
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        off_time_normal:
+          name: Släcktid
+          default: input_datetime.openkoncis_slacktid_normal
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+
+    schedule_slow:
+      name: Schema i läget Slow Mode
+      icon: mdi:tortoise
+      description: >-
+        En kortare ljusdag bromsar tillväxten. Använd det när örterna växer
+        för fort eller när du reser bort.
+      input:
+        on_time_slow:
+          name: Tändtid
+          default: input_datetime.openkoncis_tandtid_slow
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+        off_time_slow:
+          name: Släcktid
+          default: input_datetime.openkoncis_slacktid_slow
+          selector:
+            entity:
+              filter:
+                - domain: input_datetime
+
+    fades:
+      name: Soluppgång och solnedgång
+      icon: mdi:weather-sunset
+      input:
+        sunrise_minutes:
+          name: Soluppgång
+          description: >-
+            Så länge tar det för lampan att gå från släckt till full
+            ljusstyrka. 0 tänder direkt.
+          default: 15
+          selector:
+            number:
+              min: 0
+              max: 90
+              step: 1
+              unit_of_measurement: min
+              mode: slider
+        sunset_minutes:
+          name: Solnedgång
+          description: >-
+            Så länge tar det för lampan att tona ned till släckt.
+            0 släcker direkt.
+          default: 15
+          selector:
+            number:
+              min: 0
+              max: 90
+              step: 1
+              unit_of_measurement: min
+              mode: slider
+
+    advanced:
+      name: Avancerat
+      icon: mdi:cog
+      collapsed: true
+      description: Behöver bara ändras om du har översatt eller byggt om enheten.
+      input:
+        option_slow:
+          name: Namn på läget Slow Mode
+          description: Måste stämma exakt med alternativet i väljaren Odlingsläge.
+          default: "Slow Mode"
+          selector:
+            text:
+        option_off:
+          name: Namn på läget Av
+          description: Måste stämma exakt med alternativet i väljaren Odlingsläge.
+          default: "Av"
+          selector:
+            text:
+        sync_seconds:
+          name: Övergång vid synkning
+          description: >-
+            Övergångstid när lampan rättas till mitt på dagen eller mitt i
+            natten, till exempel efter ett strömavbrott.
+          default: 3
+          selector:
+            number:
+              min: 0
+              max: 60
+              step: 1
+              unit_of_measurement: s
+
+mode: restart
+max_exceeded: silent
+
+triggers:
+  # Tänd- och släcktider. Alla fyra bevakas. Villkoren nedan släpper bara
+  # igenom dem som hör till aktuellt läge.
+  - trigger: time
+    at:
+      - !input on_time_normal
+      - !input off_time_normal
+      - !input on_time_slow
+      - !input off_time_slow
+    id: schedule
+  # Odlingsläget har ändrats.
+  - trigger: state
+    entity_id: !input mode_select
+    id: mode
+  # Någon har ändrat en tid.
+  - trigger: state
+    entity_id:
+      - !input on_time_normal
+      - !input off_time_normal
+      - !input on_time_slow
+      - !input off_time_slow
+    id: settings
+  # Lampan går att nå igen (enheten har startat om eller fått tillbaka WiFi).
+  - trigger: state
+    entity_id: !input grow_light
+    from: unavailable
+    id: available
+  - trigger: homeassistant
+    event: start
+    id: start
+  - trigger: event
+    event_type: automation_reloaded
+    id: reload
+
+variables:
+  light_entity: !input grow_light
+  mode_entity: !input mode_select
+  brightness_normal_entity: !input brightness_normal
+  brightness_slow_entity: !input brightness_slow
+  on_normal_entity: !input on_time_normal
+  off_normal_entity: !input off_time_normal
+  on_slow_entity: !input on_time_slow
+  off_slow_entity: !input off_time_slow
+  sunrise_minutes: !input sunrise_minutes
+  sunset_minutes: !input sunset_minutes
+  sync_seconds: !input sync_seconds
+  option_slow: !input option_slow
+  option_off: !input option_off
+
+  # "manual" när du trycker på Kör i gränssnittet.
+  trigger_id: "{{ trigger.id | default('manual') }}"
+
+  # Aktuellt läge och de tider som gäller för det.
+  grow_mode: "{{ states(mode_entity) }}"
+  is_slow: "{{ grow_mode == option_slow }}"
+  is_off: "{{ grow_mode == option_off }}"
+  on_entity: "{{ on_slow_entity if is_slow else on_normal_entity }}"
+  off_entity: "{{ off_slow_entity if is_slow else off_normal_entity }}"
+
+  # Allt räknas i sekunder. on_s och off_s är sekunder efter midnatt.
+  on_s: "{{ state_attr(on_entity, 'timestamp') | int(0) }}"
+  off_s: "{{ state_attr(off_entity, 'timestamp') | int(0) }}"
+  # Ljusdagens längd. Modulo gör att släcktid efter midnatt fungerar.
+  day_s: "{{ (off_s - on_s) % 86400 }}"
+  now_s: "{{ now().hour * 3600 + now().minute * 60 + now().second }}"
+  # Tid sedan senaste tändtid.
+  elapsed_s: "{{ (now_s - on_s) % 86400 }}"
+  sunrise_s: "{{ (sunrise_minutes | float(0) * 60) | int }}"
+  sunset_s: "{{ (sunset_minutes | float(0) * 60) | int }}"
+
+  # Ljusstyrkan som gäller för läget, i procent.
+  target_pct: >-
+    {{ states(brightness_slow_entity if is_slow else brightness_normal_entity)
+       | float(100) | round | int }}
+
+  # Dygnets fas just nu:
+  #   paused  läget är Av, schemat rör inte lampan
+  #   day     lampan ska lysa (soluppgången räknas hit)
+  #   sunset  lampan tonar ned
+  #   night   lampan ska vara släckt
+  # Samma tänd- och släcktid betyder att lampan aldrig lyser.
+  phase: >-
+    {{ 'paused' if is_off
+       else 'night' if day_s == 0
+       else 'day' if elapsed_s < day_s
+       else 'sunset' if elapsed_s < day_s + sunset_s
+       else 'night' }}
+
+conditions:
+  # Gör inget om enheten inte går att nå. När den kommer tillbaka körs
+  # automationen igen.
+  - condition: template
+    value_template: >-
+      {{ states(light_entity) in ['on', 'off']
+         and grow_mode not in ['unavailable', 'unknown', ''] }}
+  # En tidstrigger räknas bara om klockan just har passerat tänd- eller
+  # släcktiden för aktuellt läge. Tiderna för det andra läget ska inte
+  # störa en lampa som du har ställt in för hand.
+  - condition: template
+    value_template: >-
+      {{ trigger_id != 'schedule'
+         or elapsed_s < 60
+         or (day_s <= elapsed_s < day_s + 60) }}
+  # Detsamma när en tid ändras: bara tiderna för aktuellt läge räknas.
+  - condition: template
+    value_template: >-
+      {{ trigger_id != 'settings'
+         or trigger.entity_id in [on_entity, off_entity] }}
+
+actions:
+  - choose:
+      # --- Dag: lampan ska lysa ---------------------------------------------
+      # Under soluppgången används den tid som återstår av den, så att en
+      # omstart mitt i soluppgången fortsätter mjukt.
+      - conditions:
+          - condition: template
+            value_template: "{{ phase == 'day' }}"
+        sequence:
+          - action: light.turn_on
+            target:
+              entity_id: !input grow_light
+            data:
+              brightness_pct: "{{ target_pct }}"
+              transition: >-
+                {{ [sunrise_s - elapsed_s, day_s - elapsed_s] | min
+                   if elapsed_s < sunrise_s else sync_seconds }}
+
+      # --- Solnedgång: tona ned under den tid som återstår ------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ phase == 'sunset' and is_state(light_entity, 'on') }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input grow_light
+            data:
+              transition: "{{ day_s + sunset_s - elapsed_s }}"
+
+      # --- Natt: lampan ska vara släckt -------------------------------------
+      - conditions:
+          - condition: template
+            value_template: "{{ phase == 'night' and is_state(light_entity, 'on') }}"
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input grow_light
+            data:
+              transition: "{{ sync_seconds }}"
+
+      # --- Läget Av: släck när läget väljs ----------------------------------
+      # Enheten släcker också själv. Det här täcker fallet att väljaren är en
+      # hjälpare i Home Assistant i stället för en ESPHome-enhet. Tänder du
+      # lampan för hand i läget Av får den vara tänd.
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ phase == 'paused' and trigger_id == 'mode'
+                 and is_state(light_entity, 'on') }}
+        sequence:
+          - action: light.turn_off
+            target:
+              entity_id: !input grow_light
+            data:
+              transition: "{{ sync_seconds }}"

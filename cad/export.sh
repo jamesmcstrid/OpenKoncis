@@ -1,0 +1,107 @@
+#!/usr/bin/env bash
+# =====================================================================
+# OpenKoncis - skapar alla STL-filer och förhandsbilder på nytt
+#
+# Användning:
+#   ./export.sh                 alla STL-filer och bilder
+#   ./export.sh stl             bara STL-filerna
+#   ./export.sh png             bara bilderna
+#   OPENSCAD=/sökväg/till/openscad ./export.sh
+#
+# Skriptet läser måtten från openscad/config.scad. Ändra där först.
+# Det avbryts om OpenSCAD ger en varning eller ett fel.
+# På macOS ligger programmet i
+#   /Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD
+# =====================================================================
+set -eu
+cd "$(dirname "$0")"
+
+OPENSCAD="${OPENSCAD:-openscad}"
+if ! command -v "$OPENSCAD" >/dev/null 2>&1; then
+    echo "Hittar inte OpenSCAD. Lägg det i PATH eller ange OPENSCAD=/sökväg/till/openscad." >&2
+    exit 1
+fi
+
+WHAT="${1:-all}"
+SRC=openscad
+STL=stl
+IMG=img
+mkdir -p "$STL" "$IMG"
+
+# Nyare OpenSCAD har den snabba beräkningsmotorn Manifold. Den gamla
+# versionen 2021.01 saknar flaggan och klarar sig utan.
+BACKEND=""
+if "$OPENSCAD" --help 2>&1 | grep -q -- "--backend"; then
+    BACKEND="--backend=manifold"
+fi
+
+# Kör OpenSCAD och avbryt vid varning eller fel
+run() {
+    local out
+    if ! out=$("$OPENSCAD" $BACKEND "$@" 2>&1); then
+        echo "$out" >&2
+        echo "FEL: OpenSCAD avbröt." >&2
+        exit 1
+    fi
+    if echo "$out" | grep -qE "WARNING|ERROR"; then
+        echo "$out" | grep -E "WARNING|ERROR" >&2
+        echo "FEL: OpenSCAD gav varningar." >&2
+        exit 1
+    fi
+}
+
+# stl <namn> <fil> [extra argument]
+stl() {
+    local name="$1" file="$2"
+    shift 2
+    echo "STL  $STL/$name.stl"
+    run -o "$STL/$name.stl" "$@" "$SRC/$file"
+}
+
+# png <namn> <fil> <kameravinklar rx,ry,rz> [extra argument]
+png() {
+    local name="$1" file="$2" rot="$3"
+    shift 3
+    echo "PNG  $IMG/$name.png"
+    run -o "$IMG/$name.png" --render --imgsize=1100,800 --colorscheme=Tomorrow \
+        --camera="0,0,0,$rot,300" --viewall --autocenter --projection=p "$@" "$SRC/$file"
+}
+
+if [ "$WHAT" = "all" ] || [ "$WHAT" = "stl" ]; then
+    stl fit_test            fit_test.scad
+    stl post_mount          post_mount.scad
+    stl lamp_bracket        lamp_bracket.scad
+    stl lid_left            lid.scad -D 'lid_part="left"'
+    stl lid_right           lid.scad -D 'lid_part="right"'
+    stl fill_plug           lid.scad -D 'lid_part="plug"'
+    stl float_cup           lid.scad -D 'lid_part="float_cup"'
+    stl net_pot             net_pot.scad
+    stl electronics_box     electronics_box.scad -D 'box_part="tray"'
+    stl electronics_box_lid electronics_box.scad -D 'box_part="lid"'
+    stl cable_clip          cable_clip.scad
+fi
+
+if [ "$WHAT" = "all" ] || [ "$WHAT" = "png" ]; then
+    png fit_test        fit_test.scad        40,0,15
+    png post_mount      post_mount.scad      62,0,215
+    png lamp_bracket    lamp_bracket.scad    55,0,25
+    png lid             lid.scad             40,0,20   -D 'lid_part="both"'
+    png lid_left        lid.scad             45,0,30   -D 'lid_part="left"'
+    png lid_right       lid.scad             45,0,30   -D 'lid_part="right"'
+    png fill_plug       lid.scad             60,0,25   -D 'lid_part="plug"'
+    png float_cup       lid.scad             55,0,25   -D 'lid_part="float_cup"'
+    png net_pot         net_pot.scad         62,0,25
+    png electronics_box electronics_box.scad 50,0,205  -D 'box_part="both"'
+    png cable_clip      cable_clip.scad      45,0,25
+
+    # Sammanställningen ritas i förhandsvisningsläge för att få färger
+    echo "PNG  $IMG/assembly.png"
+    run -o "$IMG/assembly.png" --imgsize=1400,1000 --colorscheme=Tomorrow \
+        --camera=0,0,150,68,0,28,1300 --projection=p "$SRC/assembly.scad"
+    echo "PNG  $IMG/assembly_section.png"
+    run -o "$IMG/assembly_section.png" --imgsize=1500,700 --colorscheme=Tomorrow \
+        --camera=0,0,45,90,0,0,520 --projection=o \
+        -D cutaway=true -D water_level=30 -D show_box=false -D show_lamp=false "$SRC/assembly.scad"
+fi
+
+echo "Klart."

@@ -1,0 +1,430 @@
+# =============================================================================
+#  OpenKoncis – smart inomhusträdgård
+#  ESPHome-konfiguration för ESP32 NodeMCU WROOM-32 (kort: esp32dev)
+#
+#  Projekt:  https://github.com/jamesmcstrid/OpenKoncis
+#  Licens:   MIT (se LICENSE)
+#  Testad med ESPHome 2026.11
+#
+#  Så här använder du filen:
+#    1. Kopiera secrets.yaml.example till secrets.yaml och fyll i dina värden.
+#    2. Gå igenom avsnittet "substitutions" nedan. Det är det enda du normalt
+#       behöver ändra.
+#    3. Första gången: esphome run openkoncis.yaml (med USB-kabel).
+#       Därefter går uppdateringar trådlöst (OTA).
+#
+#  Kopplingsschema finns i docs/WIRING.md.
+# =============================================================================
+
+substitutions:
+  # --- Enhet -----------------------------------------------------------------
+  # Värdnamn på nätverket. Endast a–z, 0–9 och bindestreck.
+  device_name: openkoncis
+  # Namnet som visas i Home Assistant. Entiteterna får det som prefix,
+  # till exempel light.openkoncis_vaxtlampa.
+  friendly_name: OpenKoncis
+  project_version: "0.1.0"
+
+  # --- Pinnar ----------------------------------------------------------------
+  # Byt här om du använder ett annat kort. Undvik GPIO0, 2, 5, 12 och 15
+  # (påverkar uppstarten), GPIO6–11 (flashminnet) och GPIO34–39 (endast
+  # ingångar, saknar pull-up).
+  pin_led_pwm: GPIO25         # PWM-signal till MOSFET-modulen
+  pin_float_switch: GPIO26    # Flottörbrytare, andra ledaren till GND
+  pin_status_led: GPIO2       # Kortets inbyggda lysdiod
+  # Reserverade för framtida I2C-sensorer (se avsnittet längst ned):
+  pin_i2c_sda: GPIO21
+  pin_i2c_scl: GPIO22
+  # Reserverad för en valfri tryckknapp (se binary_sensor längre ned):
+  pin_button: GPIO27
+
+  # --- Växtlampa -------------------------------------------------------------
+  # 1000 Hz ger högst upplösning (16 bitar) och fungerar med alla
+  # MOSFET-moduler. Ser du ränder när du filmar lampan med mobilen kan du
+  # prova 4880Hz (14 bitar) eller 19531Hz (12 bitar). Det kräver en modul
+  # utan optokopplare, till exempel D4184.
+  pwm_frequency: 1000Hz
+  # Mjuk övergång när lampan tänds, släcks eller dimras för hand.
+  light_transition: 2s
+  # Ljusstyrka i procent för respektive odlingsläge. Värdena här är bara
+  # startvärden. Sedan ändrar du dem i Home Assistant.
+  brightness_normal_default: "100"
+  brightness_slow_default: "60"
+  # Lägsta värde som går att ställa in på reglagen.
+  brightness_min: "5"
+
+  # --- Vattennivå ------------------------------------------------------------
+  # "false": bruten krets (flottören nere) betyder låg vattennivå.
+  #          Rekommenderas, eftersom ett kabelbrott då också ger larm.
+  # "true":  sluten krets betyder låg vattennivå. Använd det om din flottör
+  #          sluter när den sjunker, eller vänd flottören på sin stam.
+  float_inverted: "false"
+  # Hur länge nivån måste vara stabil innan den rapporteras. Hindrar falsklarm
+  # när vattnet skvalpar.
+  float_debounce: 5s
+
+  # --- Språk (svenska) -------------------------------------------------------
+  # Alla texter som syns i Home Assistant ligger här. En översättning är en
+  # kopia av det här blocket med andra texter. Logiken längre ned använder
+  # lägenas ordningsnummer (0, 1, 2) och påverkas inte av texterna.
+  mode_normal: "Normal"       # läge 0
+  mode_slow: "Slow Mode"      # läge 1
+  mode_off: "Av"              # läge 2
+  name_light: "Växtlampa"
+  name_water_low: "Låg vattennivå"
+  name_mode: "Odlingsläge"
+  name_brightness_normal: "Ljusstyrka Normal"
+  name_brightness_slow: "Ljusstyrka Slow Mode"
+  name_wifi_signal: "WiFi-signal"
+  name_wifi_percent: "WiFi-styrka"
+  name_uptime: "Drifttid"
+  name_ip_address: "IP-adress"
+  name_wifi_ssid: "WiFi-nätverk"
+  name_version: "ESPHome-version"
+  name_restart: "Starta om"
+  name_safe_mode: "Starta om i felsäkert läge"
+  device_comment: "Smart inomhusträdgård: växtlampa, odlingsläge och vattennivå"
+
+# =============================================================================
+#  Grundinställningar
+# =============================================================================
+
+esphome:
+  name: ${device_name}
+  friendly_name: ${friendly_name}
+  comment: ${device_comment}
+  # Krävs för krypterade trådlösa uppdateringar (se avsnittet "ota").
+  min_version: 2026.11.0
+  project:
+    name: jamesmcstrid.openkoncis
+    version: ${project_version}
+  on_boot:
+    # Körs sist i uppstarten, när lampan och alla sparade värden är återställda.
+    priority: -100
+    then:
+      - globals.set:
+          id: boot_done
+          value: "true"
+
+esp32:
+  board: esp32dev
+  framework:
+    type: esp-idf
+
+logger:
+
+# =============================================================================
+#  Nätverk, Home Assistant och uppdateringar
+# =============================================================================
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+  # Reservnät: hittar enheten inte ditt WiFi startar den ett eget nät efter
+  # en minut. Anslut till det med mobilen och välj rätt WiFi.
+  ap:
+    ssid: "${friendly_name} Reserv"
+    password: !secret fallback_ap_password
+
+captive_portal:
+
+api:
+  encryption:
+    key: !secret api_encryption_key
+  # Starta inte om enheten när Home Assistant är nere. Lampan ska fortsätta
+  # lysa som den gör, utan att blinka till var femtonde minut.
+  reboot_timeout: 0s
+
+# Trådlösa uppdateringar (OTA). De krypteras med samma nyckel som används mot
+# Home Assistant, så det behövs inget eget lösenord.
+ota:
+  - platform: esphome
+    encryption:
+
+# Valfritt: en enkel webbsida på http://openkoncis.local där du kan styra
+# lampan och byta odlingsläge utan Home Assistant. Ta bort "#" på de tre
+# raderna för att slå på den.
+# web_server:
+#   port: 80
+#   version: 3
+
+# Kortets lysdiod blinkar när något är fel (till exempel inget WiFi) och är
+# släckt när allt fungerar.
+status_led:
+  pin:
+    number: ${pin_status_led}
+    # GPIO2 styr uppstarten på ESP32, men är samtidigt pinnen där kortets
+    # lysdiod sitter. Att driva lysdioden härifrån är ofarligt.
+    ignore_strapping_warning: true
+
+# =============================================================================
+#  Växtlampa
+# =============================================================================
+
+output:
+  - platform: ledc
+    id: led_pwm
+    pin: ${pin_led_pwm}
+    frequency: ${pwm_frequency}
+
+light:
+  - platform: monochromatic
+    id: grow_light
+    name: ${name_light}
+    icon: mdi:sprout
+    output: led_pwm
+    default_transition_length: ${light_transition}
+    # Efter strömavbrott återgår lampan till det den gjorde före avbrottet.
+    # Första gången, innan något har sparats, är den släckt.
+    restore_mode: RESTORE_DEFAULT_OFF
+
+# =============================================================================
+#  Vattennivå
+# =============================================================================
+
+binary_sensor:
+  - platform: gpio
+    id: water_low
+    name: ${name_water_low}
+    icon: mdi:water
+    # "Problem" gör att Home Assistant visar Problem/OK och kan larma.
+    device_class: problem
+    pin:
+      number: ${pin_float_switch}
+      mode:
+        input: true
+        pullup: true
+      inverted: ${float_inverted}
+    filters:
+      - delayed_on_off: ${float_debounce}
+
+  # --- Valfri tryckknapp (förberett) -----------------------------------------
+  # Koppla en knapp mellan pin_button och GND och ta bort "#" nedan.
+  # Kort tryck tänder eller släcker lampan. Långt tryck (minst 1 s) byter
+  # odlingsläge.
+  # - platform: gpio
+  #   id: mode_button
+  #   internal: true
+  #   pin:
+  #     number: ${pin_button}
+  #     mode:
+  #       input: true
+  #       pullup: true
+  #     inverted: true
+  #   filters:
+  #     - delayed_on_off: 30ms
+  #   on_click:
+  #     - min_length: 30ms
+  #       max_length: 800ms
+  #       then:
+  #         - light.toggle: grow_light
+  #     - min_length: 1s
+  #       max_length: 10s
+  #       then:
+  #         - select.next:
+  #             id: grow_mode
+  #             cycle: true
+
+# =============================================================================
+#  Odlingsläge och lokal logik
+#
+#  Läget ligger på enheten och sparas i minnet. Byter du läge justeras lampan
+#  direkt, även om Home Assistant inte går att nå:
+#    Normal     lampan får ljusstyrkan "Ljusstyrka Normal"
+#    Slow Mode  lampan får ljusstyrkan "Ljusstyrka Slow Mode"
+#    Av         lampan släcks
+#  Tänd- och släcktider sköts av Home Assistant (blueprinten
+#  grow_light_schedule.yaml), som även kortar ljusdagen i Slow Mode.
+# =============================================================================
+
+globals:
+  # Blir sann när uppstarten är klar. Fram till dess ska sparade värden
+  # som läses in inte räknas som att någon har ändrat något.
+  - id: boot_done
+    type: bool
+    restore_value: false
+    initial_value: "false"
+
+select:
+  - platform: template
+    id: grow_mode
+    name: ${name_mode}
+    icon: mdi:leaf
+    optimistic: true
+    restore_value: true
+    # Ordningen är viktig: logiken nedan räknar med 0, 1, 2.
+    options:
+      - ${mode_normal}
+      - ${mode_slow}
+      - ${mode_off}
+    initial_option: ${mode_normal}
+    on_value:
+      then:
+        - script.execute: apply_mode
+
+number:
+  - platform: template
+    id: brightness_normal
+    name: ${name_brightness_normal}
+    icon: mdi:brightness-7
+    entity_category: config
+    unit_of_measurement: "%"
+    mode: slider
+    min_value: ${brightness_min}
+    max_value: 100
+    step: 1
+    initial_value: ${brightness_normal_default}
+    optimistic: true
+    restore_value: true
+    on_value:
+      then:
+        - script.execute: apply_mode
+
+  - platform: template
+    id: brightness_slow
+    name: ${name_brightness_slow}
+    icon: mdi:brightness-4
+    entity_category: config
+    unit_of_measurement: "%"
+    mode: slider
+    min_value: ${brightness_min}
+    max_value: 100
+    step: 1
+    initial_value: ${brightness_slow_default}
+    optimistic: true
+    restore_value: true
+    on_value:
+      then:
+        - script.execute: apply_mode
+
+script:
+  # Anpassar lampan till aktuellt odlingsläge. Körs när läget eller någon av
+  # ljusstyrkorna ändras. En släckt lampa tänds aldrig härifrån. Tändning
+  # sköts av schemat eller av dig.
+  - id: apply_mode
+    mode: restart
+    then:
+      - if:
+          condition:
+            lambda: "return id(boot_done);"
+          then:
+            - if:
+                condition:
+                  # Läge 2 = Av
+                  lambda: "return id(grow_mode).active_index().value_or(0) == 2;"
+                then:
+                  - light.turn_off: grow_light
+                else:
+                  - if:
+                      condition:
+                        light.is_on: grow_light
+                      then:
+                        - light.turn_on:
+                            id: grow_light
+                            brightness: !lambda |-
+                              // Läge 1 = Slow Mode, annars Normal.
+                              const bool slow = id(grow_mode).active_index().value_or(0) == 1;
+                              float percent = slow ? id(brightness_slow).state : id(brightness_normal).state;
+                              if (std::isnan(percent)) {
+                                percent = slow ? ${brightness_slow_default} : ${brightness_normal_default};
+                              }
+                              return percent / 100.0f;
+
+# =============================================================================
+#  Drift och diagnostik
+# =============================================================================
+
+sensor:
+  - platform: wifi_signal
+    id: wifi_signal_db
+    name: ${name_wifi_signal}
+    update_interval: 60s
+    entity_category: diagnostic
+
+  # Samma mätvärde omräknat till procent, lättare att läsa av.
+  - platform: copy
+    source_id: wifi_signal_db
+    name: ${name_wifi_percent}
+    icon: mdi:wifi
+    unit_of_measurement: "%"
+    device_class: ""
+    entity_category: diagnostic
+    filters:
+      - lambda: "return min(max(2.0 * (x + 100.0), 0.0), 100.0);"
+
+  - platform: uptime
+    name: ${name_uptime}
+    update_interval: 300s
+    entity_category: diagnostic
+
+  # --- Framtida I2C-sensorer (förberett) -------------------------------------
+  # Slå först på i2c-avsnittet längst ned. Ta sedan bort "#" på den sensor
+  # du har kopplat in.
+  #
+  # Temperatur och luftfuktighet (SHT4x):
+  # - platform: sht4x
+  #   temperature:
+  #     name: "Temperatur"
+  #   humidity:
+  #     name: "Luftfuktighet"
+  #   update_interval: 60s
+  #
+  # Temperatur, luftfuktighet och lufttryck (BME280):
+  # - platform: bme280_i2c
+  #   address: 0x76
+  #   temperature:
+  #     name: "Temperatur"
+  #   humidity:
+  #     name: "Luftfuktighet"
+  #   pressure:
+  #     name: "Lufttryck"
+  #   update_interval: 60s
+  #
+  # Ljussensor (BH1750), till exempel för att dämpa lampan när solen lyser:
+  # - platform: bh1750
+  #   name: "Omgivningsljus"
+  #   address: 0x23
+  #   update_interval: 30s
+
+text_sensor:
+  - platform: wifi_info
+    ip_address:
+      name: ${name_ip_address}
+      icon: mdi:ip-network
+      entity_category: diagnostic
+    ssid:
+      name: ${name_wifi_ssid}
+      icon: mdi:wifi
+      entity_category: diagnostic
+
+  - platform: version
+    name: ${name_version}
+    hide_timestamp: true
+    entity_category: diagnostic
+
+button:
+  - platform: restart
+    name: ${name_restart}
+    entity_category: config
+
+  # Startar om utan att ladda resten av konfigurationen. Används om en
+  # trådlös uppdatering har gått snett och enheten inte går att nå normalt.
+  - platform: safe_mode
+    name: ${name_safe_mode}
+    entity_category: config
+
+# =============================================================================
+#  Förberett för framtiden
+# =============================================================================
+
+# I2C-buss för sensorer. Koppla sensorn till 3V3, GND, SDA och SCL.
+# i2c:
+#   sda: ${pin_i2c_sda}
+#   scl: ${pin_i2c_scl}
+#   scan: true
+
+# Bluetooth-proxy: låter Home Assistant nå Bluetooth-enheter i köket via
+# den här ESP32:an.
+# esp32_ble_tracker:
+# bluetooth_proxy:
+#   active: true

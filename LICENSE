@@ -1,0 +1,78 @@
+OpenKoncis har två licenser
+===========================
+
+Projektet består av två slags material, med var sin licens:
+
+  1. Kod och konfiguration         MIT-licensen
+     esphome/, homeassistant/, tests/, .github/ och skript i cad/
+
+  2. Hårdvara, CAD och dokument    Creative Commons Erkännande-DelaLika 4.0
+     cad/ (modeller, STL-filer,    (CC BY-SA 4.0)
+     bilder), docs/ och README.md
+
+Är du osäker på vilken licens som gäller för en fil: programkod och YAML
+är MIT, allt annat är CC BY-SA 4.0.
+
+IKEA och KONCIS är varumärken som tillhör Inter IKEA Systems B.V.
+OpenKoncis är ett fristående hobbyprojekt och har ingen koppling till IKEA.
+
+
+------------------------------------------------------------------------------
+1. MIT License (kod och konfiguration)
+------------------------------------------------------------------------------
+
+Copyright (c) 2026 OpenKoncis-projektets bidragsgivare
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+------------------------------------------------------------------------------
+2. Creative Commons Erkännande-DelaLika 4.0 Internationell (CC BY-SA 4.0)
+   (hårdvara, CAD och dokumentation)
+------------------------------------------------------------------------------
+
+Copyright (c) 2026 OpenKoncis-projektets bidragsgivare
+
+Du får:
+
+  - dela materialet: kopiera och sprida det i vilket format som helst
+  - bearbeta materialet: ändra, bygga om och bygga vidare på det,
+    även kommersiellt
+
+på följande villkor:
+
+  - Erkännande: du ska ange upphovet (OpenKoncis-projektet och en länk till
+    https://github.com/jamesmcstrid/OpenKoncis), länka till licensen och
+    ange om du har gjort ändringar.
+  - Dela lika: om du ändrar eller bygger vidare på materialet ska du sprida
+    ditt resultat under samma licens.
+
+Sammanfattningen ovan ersätter inte licensen. Den fullständiga licenstexten
+finns här:
+
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode.sv
+
+
+------------------------------------------------------------------------------
+Ansvar
+------------------------------------------------------------------------------
+
+Du bygger och använder OpenKoncis på egen risk. Materialet tillhandahålls i
+befintligt skick, utan garantier av något slag. Det gäller även elsäkerhet,
+vattenskador och livsmedelssäkerhet.
