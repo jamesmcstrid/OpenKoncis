@@ -2,7 +2,7 @@
 
 Här står hur du sätter ihop din OpenKoncis, drar vekarna och kommer igång med odlingen.
 
-> **Guiden är skriven från ritningarna.** Ingen har byggt en OpenKoncis än. Delarna är ritade efter en uppmätt form, men inget är utskrivet eller provpassat. Detaljer kan behöva justeras när du bygger. Hittar du något som inte stämmer: skriv ett ärende på GitHub.
+> **Guiden är skriven från ritningarna.** Ingen har byggt en OpenKoncis än. Delarna är ritade efter en uppmätt form. Bara provbitarna är utskrivna och provade, de stora delarna är inte utskrivna än. Detaljer kan behöva justeras när du bygger. Hittar du något som inte stämmer: skriv ett ärende på GitHub.
 
 ![Sammanställning](../cad/img/assembly.png)
 
@@ -40,7 +40,7 @@ Stolparna är två bitar av en gardinskena i aluminium. Skenans beslag och änds
 1. Mät upp två bitar på **40 cm** och märk runt om med en penna.
 2. Kapa med en bågfil. Lägg skenan mot en bordskant och såga med lätta tag, aluminium är mjukt.
 3. Fila bort graderna i ändarna, både utanpå och i kanalerna. Kanterna är vassa efter sågningen.
-4. Prova skenan i stolpringen från provbiten. Den ska gå i för hand och glappa högst en halv millimeter.
+4. Prova skenan i stolpringen från provbiten. Den ska gå i för hand och bara glappa ett par tiondelar.
 
 Sitter skenan löst i stolpfoten senare: linda ett varv tejp runt den nedersta delen.
 

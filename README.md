@@ -8,7 +8,7 @@ Projektet är öppet: koden, kopplingsschemat och CAD-filerna får du använda, 
 
 ![Översikt över OpenKoncis](cad/img/assembly.png)
 
-> **Status: version 0.1.** Firmware och Home Assistant-delarna är färdiga och testade i programvara. Hårdvaran är ännu inte byggd. De utskrivna delarna är ritade efter en uppmätt form, men inte utskrivna eller provpassade. Se [Vad som är testat](#vad-som-är-testat).
+> **Status: version 0.1.** Firmware och Home Assistant-delarna är färdiga och testade i programvara. Hårdvaran är ännu inte byggd. De utskrivna delarna är ritade efter en uppmätt form. Provbitarna är utskrivna och provade mot formen och stolpen, de stora delarna är inte utskrivna än. Se [Vad som är testat](#vad-som-är-testat).
 
 ## Vad den gör
 
@@ -160,7 +160,7 @@ Paketet lägger till hjälparna för tiderna (`input_datetime.openkoncis_…`), 
 | Pushnotisen | Inte testad. Den kräver en riktig mobil med Home Assistant-appen. |
 | Dashboard-kortet | Inte provat i ett riktigt gränssnitt. Det använder bara standardkort. |
 | Kopplingen | Framtagen från datablad och säljarnas uppgifter. Inte byggd än. |
-| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel, men inget är utskrivet eller provpassat. Se [`cad/README.md`](cad/README.md). |
+| CAD-filerna | Ritade efter en riktig form, mätt med skjutmått och tumstock. Alla delar renderar utan fel. Provbitarna är utskrivna och provade: stolpfotens grepp och lockets hörn passar mot formen, och hålet för stolpen har gjorts trängre efter provet. De stora delarna är inte utskrivna än. Se [`cad/README.md`](cad/README.md). |
 
 Hittar du något som inte stämmer när du bygger: skriv ett ärende på GitHub, så rättar vi.
 

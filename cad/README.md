@@ -1,6 +1,6 @@
 # OpenKoncis – utskrivna delar
 
-**Status: v0.1. Delarna är ritade efter en riktig IKEA KONCIS, mätt den 7 december 2026, men ingen del är utskriven eller provpassad.** Höjden och kantens tjocklek är mätta med skjutmått. Övriga mått på formen är avlästa från foton med tumstock och bekräftade av formens ägare. Stolparna är en gardinskena i aluminium från IKEA, mätt med skjutmått samma dag. Skriv ut provbiten innan du skriver ut de stora delarna.
+**Status: v0.1. Delarna är ritade efter en riktig IKEA KONCIS, mätt den 7 december 2026. Provbitarna är utskrivna och provade mot formen och skenan, men de stora delarna är inte utskrivna än.** Höjden och kantens tjocklek är mätta med skjutmått. Övriga mått på formen är avlästa från foton med tumstock och bekräftade av formens ägare. Stolparna är en gardinskena i aluminium från IKEA, mätt med skjutmått samma dag. Skriv ut provbiten innan du skriver ut de stora delarna.
 
 ![Sammanställning](img/assembly.png)
 
@@ -58,7 +58,7 @@ Tabellen visar måtten som delarna är ritade efter. Kolumnen "Källa" säger hu
 | 3 | Höjd | Ställ formen på bordet, mät från bordet till kantens översida. Formen står på bottnens ytterkant | `pan_height` | 53,7 | Skjutmått | |
 | 4 | Öppningens längd | Innermått upptill, där väggen börjar gå ner | `pan_opening_l` | 246 | Tumstock, bekräftat | |
 | 5 | Öppningens bredd | Innermått upptill, där väggen börjar gå ner | `pan_opening_w` | 185 | Tumstock, bekräftat | |
-| 6 | Öppningens hörnradie | Prova med lockhörnet i provbiten | `pan_opening_r` | 25 | Uppskattat | |
+| 6 | Öppningens hörnradie | Prova med lockhörnet i provbiten | `pan_opening_r` | 25 | Uppskattat, provat med lockhörnet | |
 | 7 | Kantens tjocklek | Skjutmått över den ombockade ytterkanten, uppifrån och ner | `rim_bead_d` | 2,5 | Skjutmått | |
 | 8 | Väggens lutning | Mät bottnens längd utvändigt. Lutningen är (öppningens längd − bottnens längd) / 2 | `pan_wall_inset` | 10 | Uppskattat | |
 | 9 | Fri bredd mellan handtagets ben | Innermått mellan bygelns två ben | `handle_loop_w` | 83 | Foto | |
@@ -79,7 +79,7 @@ Stolparna är ritade för en gardinskena i aluminium från IKEA. Skenan är en H
 | Vad | Hur du mäter | Parameter | Värde | Källa |
 |---|---|---|---|---|
 | Långa yttermåttet | Skjutmåttets yttre käftar över de två öppna sidorna, från läpp till läpp | `rail_long` | 22,2 | Skjutmått |
-| **Korta yttermåttet** | **Skjutmåttets yttre käftar över de två släta sidorna** | `rail_short` | 15,3 | **Beräknat, inte mätt.** Innermåttet 12,5 plus två gånger godset 1,4 |
+| **Korta yttermåttet** | **Skjutmåttets yttre käftar över de två släta sidorna** | `rail_short` | 15,3 | **Inte mätt med skjutmått.** Beräknat: innermåttet 12,5 plus två gånger godset 1,4. Ett foto av skenans ändyta ger också 15,3 |
 | Innermått mellan de släta sidorna | Inre käftarna i en kanal | – | 12,45–12,6 | Skjutmått |
 | Djupa kanalen: djup och öppning | Djupmåttet från läppens insida till livet, inre käftarna mellan läpparna | `rail_cavity_deep`, `rail_slot_deep` | 11,0 och 7,6 | Skjutmått |
 | Grunda kanalen: djup och öppning | Samma sak på andra sidan | –, `rail_slot_shallow` | 7,0 och 9,0 | Skjutmått |
@@ -106,12 +106,12 @@ Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du ba
 
 ![Provbit](img/fit_test.png)
 
-1. **Kantmall** (den L-formade skivan). Det är stolpfotens profil. Fäll ner handtaget, lyft formens kortände några millimeter och skjut in mallen mitt på kortsidan, med den långa tungan under formen. Kontrollera:
+1. **Kantmall** (den L-formade skivan). Det är stolpfotens profil. Fäll ner handtaget, lyft formens kortände några millimeter och skjut in mallen mitt på kortsidan, med den långa tungan under formen. Mallen står rätt när tungan ligger på bänken och pelaren sticker upp 8 mm över formens kant. Kontrollera:
    - Läppen ska gå in under kantens ombockning och mallens framsida ska ligga mot kantens utsida, med formen stående på tungan och mallen stående på bordet. Glappar det i höjdled eller går läppen inte in: ändra `pan_height` eller `rim_bead_d`.
    - Läppen ska gå fri ovanför handtagets gångjärnshylsa, med ett par millimeter luft. Tar den i: öka `handle_bracket_drop` till det verkliga måttet, eller minska `hook_lip_t`.
    - Det nedfällda handtaget ska hänga fritt innanför mallens pelare. Tar det i pelaren: öka `handle_clearance`.
    - Läppen får inte ta i formens vägg. Gör den det: minska `hook_reach`.
-2. **Stolpring** (den lilla rektangulära ringen). Trä den på skenan. Den ska gå på för hand och glappa högst en halv millimeter. Går den inte på, eller glappar den mer: mät skenans två yttermått och fyll i dem i `rail_long` och `rail_short`. Stämmer måtten men ringen är ändå trång: öka `rail_clearance`. Sitter skenan lite löst vid monteringen räcker ett varv tejp runt den. Ringen finns också som egen fil, `fit_post_ring.stl`. Den tar fem minuter.
+2. **Stolpring** (den lilla rektangulära ringen). Trä den på skenan. Den ska gå på för hand och bara glappa ett par tiondelar. Går den inte på, eller glappar den tydligt: mät skenans två yttermått och fyll i dem i `rail_long` och `rail_short`. Stämmer måtten men ringen är ändå för trång eller för lös: ändra `rail_clearance`. Ritat värde är 0,3 mm, med 0,5 mm satt ringen för löst. Sitter skenan lite löst vid monteringen räcker ett varv tejp runt den. Ringen finns också som egen fil, `fit_post_ring.stl`. Den tar fem minuter.
 3. **Lockhörn** (den böjda biten). Lägg den i ett av formens hörn med kanten nedåt. Skivan ska vila på flänsen och styrkanten ska gå ner i öppningen med ungefär 3 mm luft mot väggen hela vägen runt hörnet. Fel radie: ändra `pan_opening_r`. Mät också öppningen (mått 4 och 5), hörnbiten visar inte om längd och bredd stämmer.
 4. **Krukring** (den stora ringen). Vänd den så att den fasade kanten kommer uppåt och prova en köpt nätkruka i den. Krukan ska hänga i sin krage. Passar den inte: ändra `pot_hole_d`.
 
@@ -135,6 +135,7 @@ Passningar:
 | Delar som ska gå i varandra är för trånga (propp, flottörhållare, lockhalvornas skarv) | öka `fit_clearance` från 0,3 till 0,4 |
 | De är för lösa | minska `fit_clearance` till 0,2 |
 | Skenan går inte i foten eller klämringen | mät skenan och rätta `rail_long` och `rail_short`, eller öka `rail_clearance` |
+| Skenan glappar i foten | minska `rail_clearance`, eller linda ett varv tejp runt skenan |
 | Elektronikboxens lock sitter löst | öka `box_lid_grip`, eller sätt en tejpbit på klämlisten |
 | Köpta nätkrukor passar inte | ändra `pot_hole_d` |
 
@@ -199,9 +200,9 @@ Hela monteringen står steg för steg i [monteringsguiden](../docs/ASSEMBLY.md).
 
 ## Kända svagheter i v0.1
 
-- Inget är provpassat. Provbiten visar om stolpfotens grepp och lockets hörn stämmer. Öppningens hörnradie är fortfarande en uppskattning.
-- Skenans korta yttermått (15,3 mm) är beräknat och inte mätt. Två beräkningar ur fotona ger 15,0 till 15,4 mm. Hålen är 15,8 mm breda, så en skena som är grövre än cirka 15,6 mm går troligen inte i. Skriv ut stolpringen först.
-- Skenan hålls bara av hålets passning i stolpfoten, det finns ingen låsskruv. Med 0,5 mm spel kan stolpens topp röra sig ett par millimeter. Lampfästena binder ihop de två stolparna upptill.
+- Bara provbitarna är provade, en gång och på en skrivare. Kantmallen och lockhörnet passade mot formen. Stolpringen med 0,5 mm spel satt för löst, så spelet är minskat till 0,3 mm. Den nya ringen och de stora delarna är inte utskrivna än.
+- Skenans korta yttermått (15,3 mm) är inte mätt med skjutmått. Beräkningar ur fotona ger 15,0 till 15,4 mm. Hålen är 15,6 mm breda, så en skena som är grövre än cirka 15,5 mm går troligen inte i. Skriv ut stolpringen först.
+- Skenan hålls bara av hålets passning i stolpfoten, det finns ingen låsskruv. Med 0,3 mm spel kan stolpens topp röra sig knappt två millimeter. Lampfästena binder ihop de två stolparna upptill.
 - Kabelklämman för skenan är inte provad. Den ska knäppa fast över skenans kanter. Sitter den för löst eller för hårt: ändra måtten `ix` och `iy` i `cable_clip.scad`.
 - Sargen är inte provad. Den är ritad med 1,5 mm luft mot formens kant på långsidorna och beror på mått 1, 2 och 3 i tabellen. Hörnen ligger 21 mm utanför formens hörn, så formens hörnradie spelar ingen roll för sargen.
 - En lockhalva med sarg går inte att lyfta rakt av, eftersom stolpen står i urtaget. Den måste lyftas cirka 6 cm och föras in mot mitten. Två av krukorna står på skarven mellan halvorna och måste tas ur först.

@@ -62,10 +62,10 @@ handle_plate_h = 18;
 post_type = "rail"; // [rail:Gardinskena i aluminium, dowel:Rundstav i trä]
 // Skenans långa mått, över de två öppna sidorna från läpp till läpp (skjutmått: 22,2)
 rail_long = 22.2;
-// Skenans korta mått, över de två släta sidorna. Beräknat från innermåttet 12,5 och godstjockleken, inte mätt direkt (MÄT!)
+// Skenans korta mått, över de två släta sidorna. Inte mätt med skjutmått. Beräknat från innermåttet och godstjockleken, och ett foto av ändytan ger samma värde (MÄT!)
 rail_short = 15.3; // MÄT!
-// Spel mellan skena och hål, sammanlagt på varje mått
-rail_clearance = 0.5; // [0:0.1:1.2]
+// Spel mellan skena och hål, sammanlagt på varje mått. Provringen med 0,5 satt för löst
+rail_clearance = 0.3; // [0:0.1:1.2]
 // Skenans godstjocklek, används bara för ritningen (beräknat ur de andra måtten: 1,4)
 rail_wall = 1.4;
 // Den djupa kanalens innermått från läpp till liv, används bara för ritningen (skjutmått: 11,0)
