@@ -15,7 +15,9 @@ Projektet är öppet: koden, kopplingsschemat och CAD-filerna får du använda, 
 - **Växtlampa med dimmer.** En LED-lampa på 5 V dimras steglöst och flimmerfritt.
 - **Ljusschema.** Tänds och släcks vid tider du väljer, med soluppgång och solnedgång på till exempel 15 minuter.
 - **Tre odlingslägen.** *Normal* för full tillväxt, *Slow Mode* med svagare ljus och kortare dag när örterna växer för fort eller du reser bort, och *Av*.
-- **Självbevattning.** Nätkrukor hänger i locket ned i vattentanken. En veke i varje kruka suger upp vatten.
+- **Självbevattning.** Sex nätkrukor hänger i locket ned i vattentanken. En veke i varje kruka suger upp vatten.
+- **Formen syns inte.** Locket har en sarg som hänger ner runt ugnsformen, och krukorna har en kant som sticker upp över locket.
+- **Stolpar av en gardinskena.** Lampan sitter på två bitar av en gardinskena i aluminium från IKEA, och sladden ligger gömd i skenans kanal.
 - **Vattenlarm.** En flottör känner av nivån. Mobilen får en notis när det är dags att fylla på, med daglig påminnelse och tysta timmar på natten.
 - **Tål avbrott.** Är Home Assistant eller WiFi nere behåller lampan sitt läge, och schemat rättar till den när kontakten är tillbaka. Efter ett strömavbrott återgår lampan till det den gjorde.
 - **Lätt att bygga.** En lödpunkt, vanliga delar, och utskrifter utan stödmaterial på en skrivare med 220 × 220 mm byggyta.

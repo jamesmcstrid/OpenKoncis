@@ -6,7 +6,7 @@
 //
 //   1. Kantmall: stolpfotens profil som en tunn skiva. Provar höjden,
 //      greppet om formens kant och att det går fritt från handtaget.
-//   2. Stavring: provar hålet för rundstaven.
+//   2. Stolpring: provar hålet för stolpen (gardinskena eller rundstav).
 //   3. Lockhörn: provar lockets hörnradie och styrkant mot formen.
 //   4. Krukring: provar krukhålets diameter mot en köpt nätkruka.
 //
@@ -19,7 +19,7 @@ include <lid.scad>
 
 /* [Del] */
 // Vilken provbit som visas
-fit_part = "all"; // [all:Alla fyra, gauge:Kantmall, dowel:Stavring, corner:Lockhörn, pot:Krukring]
+fit_part = "all"; // [all:Alla fyra, gauge:Kantmall, post:Stolpring, corner:Lockhörn, pot:Krukring]
 
 /* [Hidden] */
 is_main_part = false;
@@ -31,7 +31,7 @@ module fit_rim_gauge() {
     x_rim = -post_offset;
     x_pan_bottom = x_rim - (pan_body_l/2 - pan_bottom_half_l);
     x_in = x_pan_bottom - 10;
-    x_tube = -post_tube_r;          // rörets yta mot formen
+    x_tube = -post_tube_hx;         // rörets yta mot formen
     x_back = x_tube + 6;
     grip_top = min(post_h, rim_top_z + 8);
     translate([-x_in, 0, 0]) linear_extrude(fit_gauge_t) {
@@ -44,11 +44,11 @@ module fit_rim_gauge() {
     }
 }
 
-// 2. Stavring med samma hål som stolpfoten och lampfästet
-module fit_dowel_ring() {
-    difference() {
-        cylinder(d = dowel_bore + 4, h = 5);
-        translate([0, 0, -1]) cylinder(d = dowel_bore, h = 7);
+// 2. Stolpring med samma hål som stolpfoten och lampfästet
+module fit_post_ring() {
+    linear_extrude(5) difference() {
+        post_hole_2d(2);
+        post_hole_2d();
     }
 }
 
@@ -89,12 +89,12 @@ gauge_w = 16 + (pan_body_l/2 - pan_bottom_half_l) + max(handle_clearance, post_g
 ring_c = [gauge_w + 8 + pot_hole_d/2 + 3, pot_hole_d/2 + 3];
 
 if (fit_part == "gauge") fit_rim_gauge();
-else if (fit_part == "dowel") fit_dowel_ring();
+else if (fit_part == "post") fit_post_ring();
 else if (fit_part == "corner") fit_lid_corner();
 else if (fit_part == "pot") fit_pot_ring();
 else {
     fit_rim_gauge();
     translate([ring_c[0], ring_c[1], 0]) fit_pot_ring();
-    translate([ring_c[0], ring_c[1], 0]) fit_dowel_ring();
+    translate([ring_c[0], ring_c[1], 0]) fit_post_ring();
     translate([gauge_w + 8, pot_hole_d + 14, 0]) fit_lid_corner();
 }

@@ -69,6 +69,7 @@ png() {
 
 if [ "$WHAT" = "all" ] || [ "$WHAT" = "stl" ]; then
     stl fit_test            fit_test.scad
+    stl fit_post_ring       fit_test.scad -D 'fit_part="post"'
     stl post_mount          post_mount.scad
     stl lamp_bracket        lamp_bracket.scad
     stl lid_left            lid.scad -D 'lid_part="left"'

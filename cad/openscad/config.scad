@@ -57,16 +57,34 @@ handle_plate_w = 102;
 // Fästplåtens höjd nedanför hylsan, används bara för ritningen (foto: cirka 18)
 handle_plate_h = 18;
 
-/* [Rundstav och stolpfot] */
+/* [Stolpe] */
+// Stolpens typ. "rail" är en gardinskena i aluminium från IKEA, "dowel" är en rundstav i trä
+post_type = "rail"; // [rail:Gardinskena i aluminium, dowel:Rundstav i trä]
+// Skenans långa mått, över de två öppna sidorna från läpp till läpp (skjutmått: 22,2)
+rail_long = 22.2;
+// Skenans korta mått, över de två släta sidorna. Beräknat från innermåttet 12,5 och godstjockleken, inte mätt direkt (MÄT!)
+rail_short = 15.3; // MÄT!
+// Spel mellan skena och hål, sammanlagt på varje mått
+rail_clearance = 0.5; // [0:0.1:1.2]
+// Skenans godstjocklek, används bara för ritningen (beräknat ur de andra måtten: 1,4)
+rail_wall = 1.4;
+// Den djupa kanalens innermått från läpp till liv, används bara för ritningen (skjutmått: 11,0)
+rail_cavity_deep = 11.0;
+// Den djupa kanalens öppning mellan läpparna (skjutmått: 7,6)
+rail_slot_deep = 7.6;
+// Den grunda kanalens öppning mellan läpparna (skjutmått: 9,0)
+rail_slot_shallow = 9.0;
 // Rundstavens diameter. 21 och 15 mm finns i svenska byggvaruhus
 dowel_d = 21; // [14:0.5:22]
 // Spel mellan rundstav och hål, på diametern
 dowel_clearance = 0.4; // [0:0.1:1]
-// Rundstavens längd, används bara i sammanställningen
+// Stolpens längd, används bara i sammanställningen
 dowel_length = 400;
-// Godstjocklek i röret runt rundstaven
+
+/* [Stolpfot] */
+// Godstjocklek i röret runt stolpen
 post_wall = 4;
-// Hur djupt rundstaven står i foten
+// Hur djupt stolpen står i foten
 post_socket_depth = 70;
 // Minsta spalt mellan kanten och röret
 post_gap = 1;
@@ -157,6 +175,22 @@ hole_chamfer = 0.6;
 // Den raka delen av skarven mellan halvorna, räknat från översidan
 seam_step = 1.5;
 
+/* [Sarg runt formen] */
+// Sarg som hänger från locket och döljer formen. false ger bara en lockskiva
+lid_skirt = true;
+// Sargens godstjocklek
+skirt_wall = 2;
+// Spalt mellan sargens insida och formens kant på långsidorna
+skirt_clearance = 1.5;
+// Spalt mellan sargens insida och stolpfotens stödvingar på kortsidorna. Här ska ett buntband få plats
+skirt_post_clearance = 2.5;
+// Spalt mellan sargens underkant och bänkskivan. Locket ska vila på formens kant, inte på sargen
+skirt_floor_gap = 2;
+// Sargens yttre hörnradie
+skirt_corner_r = 25;
+// Spalt runt stolpfoten i lockets urtag
+skirt_notch_clearance = 1;
+
 /* [Flottörbrytare] */
 // Hål för flottörbrytarens gängade hals (M10)
 float_hole_d = 10.5;
@@ -172,6 +206,8 @@ float_trip_from_end = 25;
 /* [Nätkruka] */
 // Krukans djup under lockets översida
 pot_depth = 36;
+// Hur högt krukans kant sticker upp över locket. 0 ger en låg krage
+pot_collar_h = 20;
 // Krukans bottendiameter
 pot_bottom_d = 36;
 // Krukans godstjocklek
@@ -261,10 +297,21 @@ is_main_part = true;
 // ---------------------------------------------------------------------
 // Hålet för rundstaven
 dowel_bore = dowel_d + dowel_clearance;
-// Rörets ytterradie i stolpfoten
-post_tube_r = dowel_bore/2 + post_wall;
-// Avstånd från kantens ytterkant till rundstavens mitt
-post_offset = max(handle_clearance, post_gap) + post_tube_r;
+post_is_rail = post_type == "rail";
+// Hålets halva mått för stolpen. x pekar mot formen, y går längs
+// formens kortsida. Skenan står med sitt långa mått mot formen, så att
+// de släta sidorna syns framifrån och kanalerna pekar inåt och utåt.
+post_hx = post_is_rail ? (rail_long + rail_clearance)/2 : dowel_bore/2;
+post_hy = post_is_rail ? (rail_short + rail_clearance)/2 : dowel_bore/2;
+// Rörets halva yttermått i stolpfoten. För skenan är röret lika brett
+// som greppet, så att foten blir en slät pelare.
+post_tube_hx = post_hx + post_wall;
+post_tube_hy = post_is_rail ? max(post_hy + post_wall, hook_w/2) : post_hy + post_wall;
+// Stolpens yttermått utan spel, för delar som ligger an mot den
+post_body_hx = post_is_rail ? rail_long/2 : dowel_d/2;
+post_body_hy = post_is_rail ? rail_short/2 : dowel_d/2;
+// Avstånd från kantens ytterkant till stolpens mitt
+post_offset = max(handle_clearance, post_gap) + post_tube_hx;
 // Rundstavens läge räknat från formens mitt
 post_center_x = pan_body_l/2 + post_offset;
 // Hur långt flänsen sticker ut utanför väggens överkant
@@ -279,7 +326,8 @@ pan_bottom_half_l = pan_opening_l/2 - pan_wall_inset;
 pan_wall_slope = pan_wall_inset/pan_height;
 
 // Lampfästet
-collar_r = dowel_bore/2 + collar_wall;
+collar_hx = post_hx + collar_wall;
+collar_hy = post_hy + collar_wall;
 shield_w = lamp_width + 2*tie_gap + 2*shield_wall;
 shield_h = shield_top + lamp_thickness + shield_skirt;
 
@@ -307,6 +355,17 @@ aux_body_d = aux_hole_d - 2*fit_clearance;
 aux_rim_d = aux_hole_d + 2*aux_rim_w;
 aux_wall = 1.6;
 
+// Sargen går utanför stolpfötternas stödvingar. Rören sticker ut
+// genom ett urtag i varje kortsida.
+skirt_inner_half_l = post_center_x + fin_t/2 + skirt_post_clearance;
+skirt_inner_half_w = pan_body_w/2 + skirt_clearance;
+skirt_outer_l = 2*(skirt_inner_half_l + skirt_wall);
+skirt_outer_w = 2*(skirt_inner_half_w + skirt_wall);
+// Sargens höjd under lockets undersida
+skirt_h = rim_top_z - skirt_floor_gap;
+// Urtagets bredd för stolpfotens rör och grepp
+skirt_notch_w = 2*(max(post_tube_hy, hook_w/2) + skirt_notch_clearance);
+
 // Formens invändiga djup över den präglade rutan mitt i botten
 pan_inner_depth = pan_height - pan_sheet_t - pan_bottom_emboss;
 // Flottörbrytarens underkant över formens invändiga botten
@@ -322,6 +381,10 @@ box_outer_l = box_inner_l + 2*box_wall;
 box_outer_w = box_inner_w + 2*box_wall;
 box_outer_h = box_inner_h + box_floor;
 box_groove_w = 0.58*dowel_d;
+// Avstånd från stolpens mitt till boxens baksida. Mot rundstaven ligger
+// boxen i sitt spår, mot skenan ligger den plant.
+box_back_offset = post_is_rail ? rail_long/2
+                : sqrt(pow(dowel_d/2, 2) - pow(box_groove_w/2, 2));
 
 // ---------------------------------------------------------------------
 // Gemensamma hjälpmoduler
@@ -331,6 +394,35 @@ box_groove_w = 0.58*dowel_d;
 module rounded_rect(l, w, r) {
     rr = max(0.1, min(r, l/2 - 0.05, w/2 - 0.05));
     offset(r = rr) square([l - 2*rr, w - 2*rr], center = true);
+}
+
+// Hålet för stolpen sett uppifrån, med spel. grow gör hålet större.
+module post_hole_2d(grow = 0) {
+    if (post_is_rail) rounded_rect(2*(post_hx + grow), 2*(post_hy + grow), 0.6 + grow);
+    else circle(r = post_hx + grow);
+}
+
+// Stolpens tvärsnitt, används bara i sammanställningen. Skenan är en
+// H-profil med två kanaler. Den djupa kanalen pekar mot negativ x,
+// alltså in mot formen. Där läggs lampkabeln.
+module post_section_2d() {
+    if (post_is_rail) {
+        t = rail_wall;
+        web_x = -rail_long/2 + t + rail_cavity_deep;   // livets sida mot den djupa kanalen
+        // Två släta sidor
+        for (s = [-1, 1])
+            translate([-rail_long/2, s > 0 ? rail_short/2 - t : -rail_short/2])
+                square([rail_long, t]);
+        // Liv mellan sidorna
+        translate([web_x, -rail_short/2]) square([t, rail_short]);
+        // Läppar: djupa kanalen mot negativ x, grunda mot positiv x
+        for (s = [-1, 1]) {
+            translate([-rail_long/2, s > 0 ? rail_slot_deep/2 : -rail_short/2])
+                square([t, (rail_short - rail_slot_deep)/2]);
+            translate([rail_long/2 - t, s > 0 ? rail_slot_shallow/2 : -rail_short/2])
+                square([t, (rail_short - rail_slot_shallow)/2]);
+        }
+    } else circle(d = dowel_d);
 }
 
 // Profil i XZ-planet som dras ut längs Y

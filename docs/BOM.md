@@ -11,12 +11,12 @@ Räkna med **ungefär 700–1 000 kr** om du har en 3D-skrivare och köper allt 
 | Del | Vad du ska leta efter | Antal | Pris | Källa |
 |---|---|---|---|---|
 | **IKEA KONCIS ugnsform** | Rostfritt stål, 26 × 20 cm, 5,5 cm hög. Artikelnummer 500.558.63. Blir vattentank: ljustät och livsmedelsgodkänd. | 1 | 79 kr | Butik (IKEA) |
-| **Rundstav i furu** | Ø 21 mm, 1 m lång. Kapas till två stolpar på 40 cm. Ø 15 mm fungerar också, ändra då måttet i CAD-filerna. | 1 | 25–40 kr | Butik (Biltema, Bauhaus) |
+| **Gardinskena i aluminium, IKEA** | Vit skena med ett spår, minst 80 cm lång. Tvärsnittet ska vara cirka 22 × 15 mm. Kapas till två stolpar på 40 cm. Vi tror att det är VIDGA gardinskena med ett spår, 140 cm (artikelnummer 204.929.16), men det är inte bekräftat. | 1 | cirka 150 kr | Uppskattat. Skenan kostar 155 NOK i Norge och 12,99 euro i Tyskland. Det svenska priset är inte kontrollerat. |
 | **Veksnöre** | Flätat snöre i **polyester eller nylon**, 3–6 mm. Inte bomull (möglar) och inte polypropen (suger inte vatten). | 2 m | 40 kr för 20 m | Butik (Biltema, flätat polyestersnöre Ø 3 mm). Sugförmågan hos just det snöret är inte provad. |
 | **Odlingssubstrat** | Kokosfiber, gärna blandad med perlit. Lecakulor går också. | 1–2 liter | 30–60 kr | Uppskattat |
 | **Näring** | Flytande näring för hydrokultur. Vanlig krukväxtnäring saknar ofta ämnen som jorden annars bidrar med. | 1 flaska | 50–90 kr | Uppskattat |
 | Fiberduk, tunn | En liten bit. Kläs i krukorna så att substratet inte rinner ut genom slitsarna. Färdiga odlingspluggar är ett alternativ. | En bit | 20–40 kr | Uppskattat |
-| Nätkrukor, 5 cm | Bara om du inte vill skriva ut krukorna själv. Kallas även "net pots" eller "net cups", 2 tum. Högst 50 mm höga, annars slår de i tankens botten. | 6 | 30–60 kr för 10–25 st | Uppskattat |
+| Nätkrukor, 5 cm | Bara om du inte vill skriva ut krukorna själv. Kallas även "net pots" eller "net cups", 2 tum. Högst 50 mm höga, annars slår de i tankens botten. Köpta krukor har ingen kant som sticker upp över locket. | 6 | 30–60 kr för 10–25 st | Uppskattat |
 
 ## Elektronik
 
@@ -37,7 +37,7 @@ Räkna med **ungefär 700–1 000 kr** om du har en 3D-skrivare och köper allt 
 
 | Del | Vad du ska leta efter | Antal | Pris | Källa |
 |---|---|---|---|---|
-| **PETG-filament** | 1,75 mm, mörk eller ogenomskinlig färg till lock och krukor. PETG tål fukt och värme bättre än PLA. | Cirka 450 g | 240–390 kr/kg | Butik (Clas Ohlson m.fl.) |
+| **PETG-filament** | 1,75 mm, mörk eller ogenomskinlig färg till lock och krukor. PETG tål fukt och värme bättre än PLA. | Cirka 700 g | 240–390 kr/kg | Butik (Clas Ohlson m.fl.) |
 | **Skruv M4 × 20** | Cylinderhuvud med insex, gärna rostfri. Till lampfästenas klämringar. | 2 | 25 kr för 25 st | Butik (Biltema) |
 | **Mutter M4** | Vanlig sexkantsmutter. | 2 | cirka 20 kr/påse | Uppskattat |
 | **Buntband** | 2,5–3,6 mm breda, **cirka 200 mm långa**. Kortare räcker inte runt stolpen. | cirka 10 | 30–50 kr för 100 st | Uppskattat |
@@ -53,7 +53,7 @@ Antalen gäller för delarna som de är ritade, se [`cad/README.md`](../cad/READ
 - Lödkolv och lödtenn (en enda lödpunkt, se [kopplingsschemat](WIRING.md))
 - Avbitare eller skaltång
 - Liten spårmejsel och insexnyckel för M4
-- Såg och sandpapper för rundstaven
+- Bågfil (järnsåg) och en fil för gardinskenan
 - Multimeter (inget krav, men den gör det lättare att hitta plus och minus)
 
 ## Välja lampa
@@ -77,6 +77,7 @@ När du har lampan: mät LED-listens bredd och tjocklek och fyll i måtten i CAD
 
 - **ESP32 utan fastlödda stift** är billigare men kräver att du löder 30 stift. Köp med stift.
 - **Flottörbrytare finns i många längder.** Tanken är bara drygt 5 cm djup. Flottörhållaren är ritad för en brytare som är 52 mm lång under gängan. Är din längre får du höja hållaren i CAD-filerna.
-- **Rundstav säljs i 15 och 21 mm** i svenska byggvaruhus. CAD-filerna är ritade för 21 mm.
+- **Stolparna är ritade för en gardinskena från IKEA** med tvärsnittet 22,2 × 15,3 mm. Mät din skena innan du skriver ut stolpfötterna, se [`cad/README.md`](../cad/README.md#mät-din-stolpe). Skenans beslag, ändstopp och skarvbitar används inte.
+- **Rundstav i trä går också.** Furu, Ø 21 eller 15 mm, kostar 25–40 kr per meter i byggvaruhus. Sätt `post_type = "dowel"` i CAD-filerna. Då behöver du såg och sandpapper i stället för bågfil.
 - **Lampans sladd** ska räcka från lampan ner till elektronikboxen, ungefär 30–40 cm. Är den kortare får du skarva med två extra Wago-klämmor (221-412).
 - **Snöre till vekar:** tvätta nytt snöre med diskmedel och skölj väl innan du använder det. Tillverkningen lämnar ofta en hinna som stöter bort vatten.

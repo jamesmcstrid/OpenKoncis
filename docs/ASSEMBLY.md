@@ -6,7 +6,7 @@ Här står hur du sätter ihop din OpenKoncis, drar vekarna och kommer igång me
 
 ![Sammanställning](../cad/img/assembly.png)
 
-På bilden syns formen med lock och sex nätkrukor, de två stolparna med lampan emellan, och elektronikboxen på den högra stolpen. I den här guiden betyder vänster och höger som på bilden. Allt går att spegelvända om det passar din köksbänk bättre.
+På bilden syns locket med sex nätkrukor, de två stolparna med lampan emellan, och elektronikboxen på den högra stolpen. Formen står under locket och döljs av lockets sarg. I den här guiden betyder vänster och höger som på bilden. Allt går att spegelvända om det passar din köksbänk bättre.
 
 ## Innan du börjar
 
@@ -17,7 +17,7 @@ Du ska ha gjort det här:
 - [ ] Skrivit ut alla delar.
 - [ ] Flashat ESP32-kortet, se [README](../README.md#3-flasha-esp32).
 
-Verktyg: såg, sandpapper, avbitare, insexnyckel eller mejsel för M4, sax och en linjal.
+Verktyg: bågfil (järnsåg), fil, avbitare, insexnyckel eller mejsel för M4, sax och en linjal.
 
 ## 1. Koppla elektroniken i boxen
 
@@ -33,32 +33,37 @@ Gör kopplingen på bordet, med korten liggande i elektronikboxens låda. Då ka
 
 Lådan är ritad för två Wago-klämmor, men kopplingen använder fyra (två stora och två små). Det ska gå in, men det är inte provat. Blir det för trångt: öka `box_end_margin` i `config.scad` och skriv ut lådan igen. Den tar två timmar.
 
-## 2. Kapa rundstavarna
+## 2. Kapa gardinskenan
 
-1. Kapa två bitar på **40 cm**.
-2. Slipa ändarna lätt så att de inte fliser sig.
-3. Prova staven i stavringen från provbiten. Den ska gå i för hand utan att glappa.
+Stolparna är två bitar av en gardinskena i aluminium. Skenans beslag och ändstopp används inte.
 
-Sitter staven löst i stolpfoten senare: linda ett varv tejp runt den nedersta delen.
+1. Mät upp två bitar på **40 cm** och märk runt om med en penna.
+2. Kapa med en bågfil. Lägg skenan mot en bordskant och såga med lätta tag, aluminium är mjukt.
+3. Fila bort graderna i ändarna, både utanpå och i kanalerna. Kanterna är vassa efter sågningen.
+4. Prova skenan i stolpringen från provbiten. Den ska gå i för hand och glappa högst en halv millimeter.
+
+Sitter skenan löst i stolpfoten senare: linda ett varv tejp runt den nedersta delen.
+
+Använder du rundstav i trä i stället: kapa två bitar på 40 cm och slipa ändarna.
 
 ## 3. Sätt stolpfötterna på formen
 
 ![Stolpfot](../cad/img/post_mount.png)
 
-Stolpfoten har en platt tunga som ligger under formen, ett rör för rundstaven och upptill ett grepp med en liten läpp som går in under formens kant.
+Stolpfoten har en platt tunga som ligger under formen, ett rör för stolpen och upptill ett grepp med en liten läpp som går in under formens kant.
 
 1. Ställ den tomma formen på bänken och **fäll ner båda handtagen**.
 2. Lyft formens ena kortände några millimeter.
 3. Skjut in stolpfoten vågrätt, mitt på kortsidan. Tungan går in under formen. Läppen går in under formens kant, ovanför handtagets gångjärn.
 4. Skjut tills greppets framsida ligger mot kantens utsida. Släpp ner formen på tungan.
 5. Gör likadant på andra kortsidan.
-6. Tryck ner rundstavarna i rören. De ska gå 7 cm ner.
+6. Tryck ner skenorna i rören. De ska gå 7 cm ner. Skenan har en djup och en grund kanal. Vänd den högra skenan så att **den djupa kanalen pekar in mot formen**. Där ska lampans sladd ligga.
 
 Formen står nu på de två tungorna, 3 mm över bänken. Handtagen hänger kvar innanför kanten och ska vara nedfällda så länge fötterna sitter på plats.
 
 **Valfritt men bra:**
 
-- Dra ett buntband genom de två hålen i stolpfotens stödvingar och runt handtagets bygel. Då kan foten inte glida ut.
+- Dra ett buntband genom de två hålen i stolpfotens stödvingar och runt handtagets bygel. Då kan foten inte glida ut. Lägg buntbandets lås på insidan, mot formen. Buntbandet hamnar innanför lockets sarg och syns inte.
 - Sätt självhäftande halkskydd under tungorna.
 
 > **Lyft aldrig trädgården i stolparna.** Fötterna hålls på plats av formens tyngd. Ska du flytta den: töm den först, eller skjut den försiktigt på bänken.
@@ -70,23 +75,25 @@ Formen står nu på de två tungorna, 3 mm över bänken. Handtagen hänger kvar
 De två lampfästena är likadana. Varje fäste har en klämring för stolpen och en arm som samtidigt är bländskydd. Armarna möts mitt över formen.
 
 1. Tryck in en M4-mutter i sexkantsfickan på varje klämring. Sätt i skruven från andra sidan, men dra inte åt.
-2. Trä fästena på var sin stolpe. **Klämringens slits ska peka utåt**, bort från formen, och rännan ska öppna sig nedåt.
+2. Trä fästena på var sin stolpe. **Klämringens slits ska peka utåt**, bort från formen, och rännan ska öppna sig nedåt. Klämringen är rektangulär, så fästet pekar rakt in över formen av sig självt.
 3. Dra åt skruvarna lätt, så högt upp att du kommer åt underifrån.
 
 LED-listen sätts dit i steg 6.
 
 ## 5. Sätt boxen på stolpen
 
-1. Håll lådan mot den högra stolpens utsida, med spåret i lådans baksida mot stolpen. **Kortänden med urtagen och USB-öppningen ska peka nedåt.** Då kan vatten inte rinna in längs kablarna.
+1. Håll lådans plana baksida mot den högra stolpens utsida. **Kortänden med urtagen och USB-öppningen ska peka nedåt.** Då kan vatten inte rinna in längs kablarna.
 2. Sätt lådan **lågt**, med ungefär 3 cm luft mellan stolpfotens rör och lådans underkant. Lampfästet kan inte passera lådan, så ju lägre lådan sitter, desto lägre kan du sänka lampan.
-3. Dra de två buntbanden runt stolpen och dra åt. Klipp av ändarna.
+3. Dra de två buntbanden runt stolpen, tätt intill skenans släta sidor, och dra åt. Klipp av ändarna.
 
 ## 6. Fäst LED-listen
 
 1. Lägg LED-listen i rännan underifrån, med **lysdioderna nedåt**. Sladden ska komma ut vid den högra stolpen.
 2. Bind fast listen med två buntband i varje fäste. Buntbandet går ner genom hålet på ena sidan om listen, under listen och upp genom hålet på andra sidan. Lägg det mellan två lysdioder om det går.
-3. Led sladden ut genom urtaget vid klämringen och ner längs stolpen. Knäpp fast den med kabelklämmorna.
-4. Sladden ska gå ner förbi boxen och in underifrån. Räcker den inte: skarva den med en bit av den avklippta sladden och två Wago-klämmor till.
+3. Sitter lampans sladd kvar i MOSFET-modulen efter provet i steg 1: skruva loss den. Märk plusledaren med en tejpbit.
+4. Led sladden ut genom urtaget vid klämringen och ner i skenans kanal, på sidan mot formen. Lämna en liten båge vid lampfästet, så att du kan flytta lampan upp och ner.
+5. Trä sladdens ände ner genom kanalen, under boxens två buntband. Ta ut den ur kanalen strax ovanför stolpfoten, led den runt stolpen och upp till boxens nederände. Skruva fast ledarna i `OUT+` och `OUT-` igen. Räcker sladden inte: skarva den med en bit av den avklippta sladden och två Wago-klämmor till.
+6. Tryck på kabelklämmorna ovanför boxen, från formens håll. Den hela sidan ska täcka kanalen.
 
 Buntbanden binder också ihop de två fästena, så att lampan blir en rak enhet.
 
@@ -112,15 +119,18 @@ Flottörhållaren ser ut som en liten hatt. Den breda kragen vilar på locket oc
 
 ![Lock](../cad/img/lid.png)
 
-Locket är i två halvor. Vänster halva har en sned kant som sticker ut i skarven. Den går in under höger halva och gör skarven ljustät.
+Locket är i två halvor. Varje halva har en sarg som hänger ner runt formen och döljer den. I sargens kortsida finns ett urtag för stolpen. Vänster halva har en sned kant som sticker ut i skarven. Den går in under höger halva och gör skarven ljustät.
 
-1. Lägg vänster halva först. Kanten på undersidan ska gå ner i formens öppning, och skivan ska vila på formens platta kant.
-2. Lägg höger halva.
-3. Ställ flottörhållaren i det mindre hålet i höger halva, närmast boxen.
-4. Ställ påfyllningsproppen i det mindre hålet i vänster halva.
-5. Led flottörens sladd över locket till den högra stolpen och upp till boxen. Lämna så mycket slack att du kan lyfta ur flottörhållaren och ta av lockhalvan.
+1. Håll vänster halva över formen, med urtaget mot den vänstra stolpen. Sänk den rakt ner. Stolpen och stolpfotens grepp ska hamna i urtaget. Styrkanten på undersidan ska gå ner i formens öppning, och skivan ska vila på formens platta kant.
+2. Sänk ner höger halva på samma sätt. Den går tätt förbi elektronikboxens baksida.
+3. Titta under sargen. Den ska hänga fritt, ungefär 2 mm över bänken. Står sargen på bänken vilar locket inte på formen, se [felsökningen](#felsökning).
+4. Ställ flottörhållaren i det mindre hålet i höger halva, närmast boxen.
+5. Ställ påfyllningsproppen i det mindre hålet i vänster halva.
+6. Led flottörens sladd över locket till den högra stolpen och upp till boxen. Lämna så mycket slack att du kan lyfta ur flottörhållaren och ta av lockhalvan.
 
 De två mindre hålen är lika stora. Du kan byta plats på propp och flottör.
+
+**Så tar du av en lockhalva.** Ta först ur de två krukorna som står på skarven mitt på locket. Lyft halvan rakt upp cirka 6 cm. För den ett par centimeter in mot mitten, så att stolpen går ur urtaget, och lyft undan den. Du kan ställa halvan på sin sarg. Då hänger krukorna fritt och vilar inte på sina vekar.
 
 ## 9. Stäng boxen
 
@@ -173,9 +183,9 @@ Den nedhängande delen ska ligga några centimeter på tankens botten. Då når 
 
 **Håll kvar substratet.** Krukans slitsar är 4 mm breda, och löst substrat kan rinna ut i tanken. Klä krukans insida med en bit tunn fiberduk, eller använd färdiga odlingspluggar som du ställer ovanpå veken. Det här är inte provat, så prova med en kruka först.
 
-1. Fyll krukan med fuktigt substrat runt veken. Veken ska ligga inne i substratet, inte utmed kanten.
+1. Fyll krukan med fuktigt substrat runt veken, upp till ungefär en centimeter under kanten. Veken ska ligga inne i substratet, inte utmed kanten.
 2. Så enligt fröpåsen. Tre till fem frön per kruka räcker. Basilika gror i ljus: tryck fast fröna mot ytan och täck dem inte.
-3. Ställ krukorna i locket.
+3. Ställ krukorna i locket. Krukans kant sticker upp 2 cm över locket.
 4. **Vattna varje kruka en gång ovanifrån**, ett par matskedar. Det ger kontakt mellan substratet och veken. Efter det sköter systemet sig självt.
 5. Välj läget **Normal** och sänk lampan så långt det går.
 
@@ -202,9 +212,9 @@ Blir substratet för blött, till exempel om det blir grönt på ytan: fyll bara
 Formen kan inte lyftas rakt upp. Stolpfötternas läppar ligger under formens kant, ovanför handtagens gångjärn. Gör så här:
 
 1. Dra ur laddaren.
-2. Lyft av lockhalvorna med krukorna och ställ dem på en bricka. Flottörhållaren lyfter du ur och låter hänga i sin sladd.
-3. Lyft de två rundstavarna rakt upp ur fötterna, med lampan och boxen kvar på stavarna. Lägg ner dem.
-4. Dra ut fötterna åt sidorna.
+2. Lyft ur flottörhållaren och låt den hänga i sin sladd. Ta av lockhalvorna med krukorna, se [steg 8](#8-lägg-på-locket), och ställ dem på en bricka.
+3. Lyft de två stolparna rakt upp ur fötterna, med lampan och boxen kvar på stolparna. Lägg ner dem.
+4. Har du låst fötterna med buntband: klipp av buntbanden. Dra ut fötterna åt sidorna.
 5. Töm och skölj formen. Sätt ihop allt i omvänd ordning.
 
 Vill du slippa plocka isär: lyft bara av locket och sug upp vattnet med en svamp.
@@ -213,7 +223,7 @@ Vill du slippa plocka isär: lyft bara av locket och sug upp vattnet med en svam
 
 Lossa M4-skruvarna ett halvt varv, flytta lampan och dra åt igen. Dra åt tills fästet inte glider, inte hårdare. Plasten kan spricka.
 
-- **När fröna gror:** så lågt det går. Med boxen lågt på stolpen blir det ungefär 13 cm över locket.
+- **När fröna gror:** så lågt det går. Med boxen lågt på stolpen blir det ungefär 13 cm över locket, alltså 11 cm över krukornas kanter.
 - **När plantorna växer:** håll 10–20 cm mellan lampan och plantornas toppar. Flytta upp lampan efter hand. Med 40 cm långa stolpar når den som högst cirka 33 cm över locket.
 
 | Tecken | Betyder | Gör så här |
@@ -257,8 +267,11 @@ De utskrivna delarna är inte livsmedelsgodkända. De har kontakt med vatten och
 | Larmet går fast det finns vatten | Flottören har fastnat i rötter eller kalk, eller en ledare har lossnat | Lyft ur flottörhållaren och känn på flottören. Kontrollera kopplingen i boxen. En avbruten ledare visas som låg nivå. |
 | Larmet går aldrig | Brytaren slår åt fel håll | Se [steg 7](#7-montera-flottörbrytaren). |
 | Larmet går för tidigt eller för sent | Brytaren sitter på en annan höjd än ritningen räknar med | Mät enligt steg 7. Höj eller sänk brytaren med `float_drop` i `config.scad` och skriv ut en ny flottörhållare. |
-| Lampfästet glider ner | Klämringen är för stor för staven | Linda ett varv tejp runt staven där fästet ska sitta. |
-| Stolparna vickar | Foten har glidit ut, eller staven sitter löst i röret | Skjut in foten och lås den med buntband runt handtaget. Linda tejp runt stavens nederdel. |
+| Locket vickar, eller sargen står på bänken | Formen står lägre än ritningen räknar med, eller bänken är ojämn | Locket ska vila på formens kant. Sätt tunna halkskydd under stolpfötternas tungor, det lyfter formen. Eller öka `skirt_floor_gap` i `config.scad` och skriv ut locket igen. |
+| Locket går inte ner över stolparna | Stolpfötterna står inte mitt på kortsidorna | Skjut fötterna i sidled tills de står mitt för urtagen. |
+| Lampfästet glider ner | Klämringen är för stor för stolpen | Linda ett varv tejp runt stolpen där fästet ska sitta. |
+| Stolparna vickar | Foten har glidit ut, eller stolpen sitter löst i röret | Skjut in foten och lås den med buntband runt handtaget. Linda tejp runt stolpens nederdel. |
+| Skenan går inte ner i stolpfoten | Skenan är grövre än ritningen räknar med, eller det sitter en grad kvar efter sågningen | Fila bort graden. Hjälper inte det: mät skenan, rätta `rail_long` och `rail_short` i `config.scad` och skriv ut stolpfötterna igen. |
 | Små flugor runt krukorna | Sorgmyggor, de trivs i blött substrat | Täck ytan med ett tunt lager perlit eller sand. Sätt upp gula klisterskivor. |
 | Vit beläggning på substratet | Näringssalter | Byt vatten och ge halv dos en tid. |
 | Lampan lyser inte eller flimrar | Kopplingen | Se [felsökningen i kopplingsschemat](WIRING.md#felsökning). |

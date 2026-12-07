@@ -1,7 +1,9 @@
 // =====================================================================
 // OpenKoncis - Stolpfot (skriv ut 2 st)
 //
-// Håller en rundstav lodrätt utanför mitten av formens kortsida.
+// Håller en stolpe lodrätt utanför mitten av formens kortsida. Stolpen
+// är en gardinskena i aluminium eller en rundstav, se post_type i
+// config.scad. Skenan står med sitt långa mått mot formen.
 // Tungan ligger under formen, så formens vikt håller foten på plats.
 // Greppet upptill stöder mot formens kant, och läppen går in under
 // kantens ombockning, ovanför handtagets gångjärnshylsa. Det nedfällda
@@ -12,7 +14,7 @@
 
 include <config.scad>
 
-// Greppets profil sett från sidan (XZ). Origo är rundstavens mitt i
+// Greppets profil sett från sidan (XZ). Origo är stolpens mitt i
 // bänkhöjd, negativ x pekar mot formen. Samma profil används av
 // provbiten i fit_test.scad.
 //   back_x  var profilen slutar bakåt (bort från formen)
@@ -40,10 +42,10 @@ module post_grip_profile(back_x, top_z) {
 
 module post_mount() {
     x_rim = -post_offset;
-    // Formens botten, ytterkant, sett från rundstaven
+    // Formens botten, ytterkant, sett från stolpen
     x_pan_bottom = x_rim - (pan_body_l/2 - pan_bottom_half_l);
     x_tongue_in = x_pan_bottom - tongue_under;
-    x_tongue_out = post_tube_r;
+    x_tongue_out = post_tube_hx;
     grip_top = min(post_h, rim_top_z + 8);
     fin_base = tongue_w - 10;
     fin_knee = min(grip_top - 6, tongue_t + 42);
@@ -66,8 +68,9 @@ module post_mount() {
             translate([(x_tongue_in + x_tongue_out)/2, 0, 0])
                 linear_extrude(tongue_t)
                     rounded_rect(x_tongue_out - x_tongue_in, tongue_w, 8);
-            // Rör för rundstaven
-            cylinder(r = post_tube_r, h = post_h);
+            // Rör för stolpen
+            if (post_is_rail) linear_extrude(post_h) rounded_rect(2*post_tube_hx, 2*post_tube_hy, 3);
+            else cylinder(r = post_tube_hx, h = post_h);
             // Grepp mot formens kant
             extrude_y(hook_w) post_grip_profile(fin_t/2, grip_top);
             // Stödvingar åt sidorna, så stolpen inte vickar i sidled
@@ -80,19 +83,22 @@ module post_mount() {
                 [-hook_w/2, fin_knee]
             ]);
         }
-        // Hål för rundstaven, med fasning upptill
-        translate([0, 0, tongue_t]) cylinder(d = dowel_bore, h = post_h);
-        translate([0, 0, post_h - 1]) cylinder(d1 = dowel_bore, d2 = dowel_bore + 2.4, h = 1 + eps);
+        // Hål för stolpen, med fasning upptill
+        translate([0, 0, tongue_t]) linear_extrude(post_h) post_hole_2d();
+        hull() {
+            translate([0, 0, post_h - 1]) linear_extrude(eps) post_hole_2d();
+            translate([0, 0, post_h]) linear_extrude(eps) post_hole_2d(1.2);
+        }
         // Hål för buntband: lås foten mot handtagets bygel
         if (handle_tie_holes)
             for (s = [-1, 1], z = [tongue_t + 12, tongue_t + 26])
-                translate([0, s*max(post_tube_r + 3.5, hook_w/2 + 2.5), z])
+                translate([0, s*max(post_tube_hy + 3.5, hook_w/2 + 2.5), z])
                     cube([fin_t + 2, tie_slot_w + 0.6, tie_slot_l], center = true);
     }
 }
 
 if (is_main_part) {
-    echo(str("Stolpfot: rundstavens mitt hamnar ", post_center_x,
+    echo(str("Stolpfot: stolpens mitt hamnar ", post_center_x,
              " mm från formens mitt, stolparna står ", 2*post_center_x, " mm isär."));
     post_mount();
 }

@@ -1,7 +1,7 @@
 // =====================================================================
 // OpenKoncis - Sammanställning (inte för utskrift)
 //
-// Ställer alla delar på en ritad form med rundstavar, LED-list,
+// Ställer alla delar på en ritad form med stolpar, LED-list,
 // handtag och flottörbrytare. Används för översiktsbilden och för att
 // se att delarna inte krockar. Formen och handtagen är ritade efter
 // måtten i config.scad.
@@ -133,11 +133,11 @@ module assembly() {
                 translate([-big/2, -big/2, 0]) cube([big, big, pan_sheet_t + water_level]);
             }
     }
-    // Stolpfötter och rundstavar
+    // Stolpfötter och stolpar. Skenans djupa kanal pekar in mot formen.
     for (side = [-1, 1]) {
         color("darkorange") place_post(side) post_mount();
-        color("burlywood") translate([side*post_center_x, 0, tongue_t])
-            cylinder(d = dowel_d, h = dowel_length);
+        color(post_is_rail ? "white" : "burlywood") place_post(side) translate([0, 0, tongue_t])
+            linear_extrude(dowel_length, convexity = 6) post_section_2d();
     }
     // Lock, propp, flottörhållare och flottörbrytare
     if (show_lid) translate([0, 0, rim_top_z]) {
@@ -162,9 +162,9 @@ module assembly() {
         color("white") translate([-lamp_length/2, -lamp_width/2, lamp_top_z - shield_top - lamp_thickness])
             cube([lamp_length, lamp_width, lamp_thickness]);
     }
-    // Elektronikbox och kabelklämmor på höger rundstav
+    // Elektronikbox och kabelklämmor på höger stolpe
     if (show_box) {
-        box_x = post_center_x + sqrt(pow(dowel_d/2, 2) - pow(box_groove_w/2, 2));
+        box_x = post_center_x + box_back_offset;
         // Boxen sitter lågt, strax ovanför stolpfoten, så att lampfästet
         // kan sänkas så långt som möjligt. 30 mm luft för kablarna.
         box_z = post_h + 30 + box_outer_l/2;
@@ -173,7 +173,7 @@ module assembly() {
             translate([0, 0, box_outer_h + box_lid_t]) rotate([180, 0, 0]) electronics_box_lid();
         }
         color("darkorange") for (z = [box_z + box_outer_l/2 + 25, lamp_top_z - collar_h - 25])
-            translate([post_center_x, 0, z]) rotate([0, 0, 90]) cable_clip();
+            translate([post_center_x, 0, z]) rotate([0, 0, post_is_rail ? 0 : 90]) cable_clip();
     }
 }
 

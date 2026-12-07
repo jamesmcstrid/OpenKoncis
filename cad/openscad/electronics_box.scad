@@ -3,10 +3,12 @@
 //
 // Enkel låda för ESP32-kortet, MOSFET-modulen och två Wago 221.
 // Korten fästs med dubbelhäftande tejp, klonkort skiljer sig för mycket
-// åt för fasta fästen. Boxen sitter på rundstaven med två buntband
-// genom hålen i botten, spåret på baksidan hindrar den från att vrida
-// sig. Kablarna läggs i urtagen i kortänden innan locket trycks på,
-// så inga kontakter behöver träs genom hål.
+// åt för fasta fästen. Boxen sitter på stolpen med två buntband
+// genom hålen i botten. Mot en rundstav hindrar spåret på baksidan
+// boxen från att vrida sig. Mot gardinskenan är baksidan plan och
+// buntbanden går tätt intill skenans sidor. Kablarna läggs i urtagen i
+// kortänden innan locket trycks på, så inga kontakter behöver träs
+// genom hål.
 //
 // Utskrift: lådan med botten mot skrivbordet, locket med utsidan mot
 // skrivbordet (så som de visas). Inget stöd.
@@ -24,10 +26,10 @@ box_board_y = -box_inner_w/2 + box_gap + board_w/2;
 // Buntbandens läge i längsled
 box_tie_x = box_inner_l/2 - 3.5;
 
-// Lådan. x = längs rundstaven (kabeländen vid negativ x), z = 0 är
-// baksidan som ligger mot rundstaven.
+// Lådan. x = längs stolpen (kabeländen vid negativ x), z = 0 är
+// baksidan som ligger mot stolpen.
 module electronics_box() {
-    tie_y = dowel_d/2 + 2.5;
+    tie_y = post_body_hy + 2.5;
     notch_y = [-box_inner_w/2 + 8, 0, box_inner_w/2 - 8];
 
     difference() {
@@ -35,14 +37,15 @@ module electronics_box() {
         // Innerutrymme
         translate([0, 0, box_floor])
             linear_extrude(box_outer_h) rounded_rect(box_inner_l, box_inner_w, 1.5);
-        // Spår för rundstaven på baksidan, 45 graders sidor
-        extrude_x(box_outer_l + 2) polygon([
+        // Spår för rundstaven på baksidan, 45 graders sidor. Skenan
+        // är plan och behöver inget spår.
+        if (!post_is_rail) extrude_x(box_outer_l + 2) polygon([
             [-box_groove_w/2, -eps],
             [box_groove_w/2, -eps],
             [box_groove_w/2 - box_groove_d, box_groove_d],
             [-box_groove_w/2 + box_groove_d, box_groove_d]
         ]);
-        // Hål för de två buntbanden runt rundstaven
+        // Hål för de två buntbanden runt stolpen
         for (sx = [-1, 1], sy = [-1, 1])
             translate([sx*box_tie_x, sy*tie_y, box_floor/2])
                 cube([tie_slot_l, tie_slot_w, box_floor + 2], center = true);

@@ -1,6 +1,6 @@
 # OpenKoncis – utskrivna delar
 
-**Status: v0.1. Delarna är ritade efter en riktig IKEA KONCIS, mätt den 7 december 2026, men ingen del är utskriven eller provpassad.** Höjden och kantens tjocklek är mätta med skjutmått. Övriga mått är avlästa från foton med tumstock och bekräftade av formens ägare. Skriv ut provbiten innan du skriver ut de stora delarna.
+**Status: v0.1. Delarna är ritade efter en riktig IKEA KONCIS, mätt den 7 december 2026, men ingen del är utskriven eller provpassad.** Höjden och kantens tjocklek är mätta med skjutmått. Övriga mått på formen är avlästa från foton med tumstock och bekräftade av formens ägare. Stolparna är en gardinskena i aluminium från IKEA, mätt med skjutmått samma dag. Skriv ut provbiten innan du skriver ut de stora delarna.
 
 ![Sammanställning](img/assembly.png)
 
@@ -12,11 +12,14 @@ Formen är IKEA KONCIS ugnsform 26 x 20 cm (artikel 500.558.63). Så här ser de
 Delarna är ritade för det:
 
 - Locket vilar på flänsen och styrs av en kant som går ner i öppningen.
+- Locket har en sarg som hänger ner runt formen och döljer den. Sargen går utanför stolpfötterna och slutar 2 mm över bänkskivan. Stolpfotens rör sticker ut genom ett urtag i varje kortsida.
+- Krukorna har en kant som sticker upp 20 mm över locket.
 - Stolpfötterna står mitt på kortsidorna, tätt utanför kanten. Greppet stöder mot kantens utsida, och en läpp går in under ombockningen, ovanför gångjärnshylsan.
+- Stolparna är två bitar av en gardinskena i aluminium. Skenan står i ett rektangulärt hål i stolpfoten, med de släta sidorna framåt och bakåt. Lampkabeln ligger i skenans kanal.
 
 ![Genomskärning](img/assembly_section.png)
 
-Genomskärningen visar formen med 30 mm vatten, krukorna, flottörbrytaren och de nedfällda handtagen innanför stolpfötterna.
+Genomskärningen visar formen med 30 mm vatten, krukorna, flottörbrytaren och de nedfällda handtagen innanför stolpfötterna. Snittet går mitt genom stolparna, där sargen har sina urtag. Sargens bortre långsida syns som en grå yta bakom handtagen.
 
 ## Delar
 
@@ -25,20 +28,21 @@ Alla delar skrivs ut i PETG utan stöd. Vikt och tid är grova uppskattningar f�
 | Fil | Del | Antal | Läge vid utskrift | STL | Ungefär |
 |---|---|---|---|---|---|
 | `fit_test.scad` | Provbit (fyra små bitar) | 1 | som i filen, platt | `fit_test.stl` | 9 g, 35 min |
-| `post_mount.scad` | Stolpfot | 2 | tungan mot skrivbordet | `post_mount.stl` | 60 g, 4 h styck |
-| `lamp_bracket.scad` | Lampfäste med bländskydd | 2 | bländskyddets översida mot skrivbordet | `lamp_bracket.stl` | 37 g, 2,5 h styck |
-| `lid.scad` | Lock, vänster halva | 1 | översidan mot skrivbordet | `lid_left.stl` | 64 g, 4 h |
-| `lid.scad` | Lock, höger halva | 1 | översidan mot skrivbordet | `lid_right.stl` | 62 g, 4 h |
+| `fit_test.scad` | Bara stolpringen ur provbiten | 1 | platt | `fit_post_ring.stl` | 1 g, 5 min |
+| `post_mount.scad` | Stolpfot | 2 | tungan mot skrivbordet | `post_mount.stl` | 75 g, 5 h styck |
+| `lamp_bracket.scad` | Lampfäste med bländskydd | 2 | bländskyddets översida mot skrivbordet | `lamp_bracket.stl` | 38 g, 2,5 h styck |
+| `lid.scad` | Lock med sarg, vänster halva | 1 | översidan mot skrivbordet | `lid_left.stl` | 145 g, 9 h |
+| `lid.scad` | Lock med sarg, höger halva | 1 | översidan mot skrivbordet | `lid_right.stl` | 143 g, 9 h |
 | `lid.scad` | Påfyllningspropp | 1 | botten mot skrivbordet | `fill_plug.stl` | 4 g, 20 min |
 | `lid.scad` | Flottörhållare | 1 | den breda kragen mot skrivbordet | `float_cup.stl` | 4 g, 20 min |
-| `net_pot.scad` | Nätkruka | 6 | botten mot skrivbordet | `net_pot.stl` | 11 g, 50 min styck |
-| `electronics_box.scad` | Elektronikbox, låda | 1 | botten mot skrivbordet | `electronics_box.stl` | 32 g, 2 h |
+| `net_pot.scad` | Nätkruka med kant | 6 | botten mot skrivbordet | `net_pot.stl` | 19 g, 1,5 h styck |
+| `electronics_box.scad` | Elektronikbox, låda | 1 | botten mot skrivbordet | `electronics_box.stl` | 34 g, 2 h |
 | `electronics_box.scad` | Elektronikbox, lock | 1 | utsidan mot skrivbordet | `electronics_box_lid.stl` | 12 g, 45 min |
 | `cable_clip.scad` | Kabelklämma (valfri) | 3–4 | liggande | `cable_clip.stl` | 1 g, 5 min styck |
 | `assembly.scad` | Sammanställning | – | skrivs inte ut | – | – |
 | `config.scad` | Alla mått | – | skrivs inte ut | – | – |
 
-Totalt går det åt ungefär 450 g PETG. Största delen är en lockhalva, 133 x 193 mm. Den får plats på ett skrivbord på 220 x 220 mm med 13 mm marginal.
+Totalt går det åt ungefär 700 g PETG. Största delen är en lockhalva med sarg, 159 x 206 mm och 58 mm hög. Den får plats på ett skrivbord på 220 x 220 mm med 7 mm marginal på bredden. Har du en mindre skrivare: sätt `lid_skirt = false` i `config.scad`. Då blir lockhalvorna platta skivor på 133 x 193 mm, och formen syns.
 
 STL-filerna i `stl/` är exporterade med standardvärdena, alltså med måtten i tabellen nedan. Ändrar du ett mått: exportera nya filer.
 
@@ -67,11 +71,29 @@ Tabellen visar måtten som delarna är ritade efter. Kolumnen "Källa" säger hu
 
 Mått 6, 8, 15 och 16 är fortfarande uppskattningar. Mått 9, 10 och 14 används bara i sammanställningen. Övriga mått styr delarnas form.
 
-Mät också det du köper:
+## Mät din stolpe
+
+Stolparna är ritade för en gardinskena i aluminium från IKEA. Skenan är en H-profil: två släta sidor, ett liv emellan och en öppen kanal på var sida om livet. Den ena kanalen är djupare än den andra. Alla mått i millimeter.
+
+| Vad | Hur du mäter | Parameter | Värde | Källa |
+|---|---|---|---|---|
+| Långa yttermåttet | Skjutmåttets yttre käftar över de två öppna sidorna, från läpp till läpp | `rail_long` | 22,2 | Skjutmått |
+| **Korta yttermåttet** | **Skjutmåttets yttre käftar över de två släta sidorna** | `rail_short` | 15,3 | **Beräknat, inte mätt.** Innermåttet 12,5 plus två gånger godset 1,4 |
+| Innermått mellan de släta sidorna | Inre käftarna i en kanal | – | 12,45–12,6 | Skjutmått |
+| Djupa kanalen: djup och öppning | Djupmåttet från läppens insida till livet, inre käftarna mellan läpparna | `rail_cavity_deep`, `rail_slot_deep` | 11,0 och 7,6 | Skjutmått |
+| Grunda kanalen: djup och öppning | Samma sak på andra sidan | –, `rail_slot_shallow` | 7,0 och 9,0 | Skjutmått |
+| Godstjocklek | Räknas ut: (22,2 − 11,0 − 7,0) / 3 | `rail_wall` | 1,4 | Beräknat |
+
+Bara de två yttermåtten styr delarnas form. De andra används för att rita skenan i sammanställningen. Det korta yttermåttet är det enda som inte är mätt direkt, och hålen i stolpfoten, lampfästet och kabelklämman beror på det. **Mät det, eller skriv ut stolpringen och prova, innan du skriver ut stolpfötterna.**
+
+Vilken skena det är har vi inte bekräftat. Måtten stämmer med vad IKEA säljer som VIDGA gardinskena med ett spår, 140 cm. Andra skenor och fyrkantsrör fungerar också: fyll i yttermåtten i `rail_long` och `rail_short`.
+
+Vill du hellre ha en rundstav i trä: sätt `post_type = "dowel"` och fyll i stavens diameter i `dowel_d` (21 eller 15 mm finns i svenska byggvaruhus).
+
+## Mät det du köper
 
 | Vad | Parameter | Standard |
 |---|---|---|
-| Rundstavens verkliga diameter (21 eller 15 mm i svenska byggvaruhus) | `dowel_d` | 21 |
 | LED-listens längd, bredd och tjocklek | `lamp_length`, `lamp_width`, `lamp_thickness` | 220, 22, 8 |
 | Flottörbrytarens längd nedanför monteringsytan | `float_len_below` | 52 |
 | Flottörens största diameter | `float_body_d` | 24 |
@@ -79,7 +101,7 @@ Mät också det du köper:
 
 ## Provpassning
 
-Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du bara prova det mest osäkra, välj `fit_part = "gauge"` i `fit_test.scad`, den biten tar 10 till 15 minuter.
+Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du bara prova det mest osäkra, välj `fit_part = "gauge"` i `fit_test.scad`, den biten tar 10 till 15 minuter. Kantmallen, lockhörnet och krukringen är likadana för gardinskena och rundstav. Har du redan skrivit ut provbiten för rundstav behöver du bara skriva ut `fit_post_ring.stl`.
 
 ![Provbit](img/fit_test.png)
 
@@ -88,7 +110,7 @@ Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du ba
    - Läppen ska gå fri ovanför handtagets gångjärnshylsa, med ett par millimeter luft. Tar den i: öka `handle_bracket_drop` till det verkliga måttet, eller minska `hook_lip_t`.
    - Det nedfällda handtaget ska hänga fritt innanför mallens pelare. Tar det i pelaren: öka `handle_clearance`.
    - Läppen får inte ta i formens vägg. Gör den det: minska `hook_reach`.
-2. **Stavring** (den lilla ringen). Trä den på rundstaven. Den ska gå på för hand utan att glappa. För trång: öka `dowel_clearance`. För lös: minska, eller linda ett varv tejp runt staven vid monteringen.
+2. **Stolpring** (den lilla rektangulära ringen). Trä den på skenan. Den ska gå på för hand och glappa högst en halv millimeter. Går den inte på, eller glappar den mer: mät skenans två yttermått och fyll i dem i `rail_long` och `rail_short`. Stämmer måtten men ringen är ändå trång: öka `rail_clearance`. Sitter skenan lite löst vid monteringen räcker ett varv tejp runt den. Ringen finns också som egen fil, `fit_post_ring.stl`. Den tar fem minuter.
 3. **Lockhörn** (den böjda biten). Lägg den i ett av formens hörn med kanten nedåt. Skivan ska vila på flänsen och styrkanten ska gå ner i öppningen med ungefär 3 mm luft mot väggen hela vägen runt hörnet. Fel radie: ändra `pan_opening_r`. Mät också öppningen (mått 4 och 5), hörnbiten visar inte om längd och bredd stämmer.
 4. **Krukring** (den stora ringen). Vänd den så att den fasade kanten kommer uppåt och prova en köpt nätkruka i den. Krukan ska hänga i sin krage. Passar den inte: ändra `pot_hole_d`.
 
@@ -100,7 +122,8 @@ Skriv ut `fit_test.stl` först. Hela plattan tar ungefär 35 minuter. Vill du ba
 - Munstycke 0,4 mm, lagerhöjd 0,2 mm.
 - 3 perimetrar, 4 topp- och 4 bottenlager, 20 % fyllnad. Stolpfötterna gärna 4 perimetrar.
 - Inget stödmaterial på någon del. Alla överhäng är högst 45 grader och broarna är korta.
-- Skrivbord: minst 200 x 200 mm. Lockhalvorna är 133 x 193 mm.
+- Skrivbord: minst 220 x 220 mm. Lockhalvorna med sarg är 159 x 206 mm. Utan sarg (`lid_skirt = false`) räcker 200 x 200 mm.
+- Lockhalvorna är stora och platta mot skrivbordet. Använd gärna brätte (brim) om hörnen lyfter.
 - Mörk eller ogenomskinlig PETG till locket, proppen, flottörhållaren och krukorna. Ljus i vattnet ger alger.
 - Använd gärna 0,1 till 0,2 mm kompensation för "elefantfot" i slicern.
 
@@ -110,7 +133,7 @@ Passningar:
 |---|---|
 | Delar som ska gå i varandra är för trånga (propp, flottörhållare, lockhalvornas skarv) | öka `fit_clearance` från 0,3 till 0,4 |
 | De är för lösa | minska `fit_clearance` till 0,2 |
-| Rundstaven går inte i foten eller klämringen | öka `dowel_clearance` |
+| Skenan går inte i foten eller klämringen | mät skenan och rätta `rail_long` och `rail_short`, eller öka `rail_clearance` |
 | Elektronikboxens lock sitter löst | öka `box_lid_grip`, eller sätt en tejpbit på klämlisten |
 | Köpta nätkrukor passar inte | ändra `pot_hole_d` |
 
@@ -124,7 +147,11 @@ Bra att veta om Customizer (panelen "Anpassare"): OpenSCAD visar bara parametrar
 
 Vanliga anpassningar:
 
-- Annan rundstav: `dowel_d = 15`.
+- Annan skena eller ett fyrkantsrör: fyll i yttermåtten i `rail_long` och `rail_short`.
+- Rundstav i trä i stället för skena: `post_type = "dowel"` och `dowel_d = 21` eller `15`. Då blir hålen runda och elektronikboxen får ett spår på baksidan.
+- Lock utan sarg: `lid_skirt = false`.
+- Högre eller lägre kant på krukorna: `pot_collar_h`. Värdet 0 ger en låg krage som ligger mot locket.
+- Sargen står på bänken, eller hänger för högt: ändra `skirt_floor_gap`.
 - Färre och större krukor: `pot_columns = 2`, `pot_rows = 2`, `pot_hole_d = 60`. Filen stoppar med ett tydligt fel om hålen inte får plats.
 - Annan flottörbrytare: `float_drop` höjer eller sänker brytaren. Standardvärdet −4 lyfter en 52 mm lång brytare så att den hamnar cirka 3,5 mm över botten. `lid.scad` skriver ut höjden och stoppar om brytaren skulle ta i botten.
 
@@ -147,7 +174,7 @@ OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ./export.sh
 
 | Vad | Antal | Till |
 |---|---|---|
-| Rundstav i furu, 21 mm (eller 15 mm), cirka 40 cm | 2 | stolpar |
+| Gardinskena i aluminium från IKEA, kapad i bitar på 40 cm | 2 bitar | stolpar |
 | Skruv M4 x 20 med cylinderhuvud | 2 | lampfästenas klämringar |
 | Mutter M4 | 2 | lampfästenas klämringar |
 | Buntband, 2,5 till 3,6 mm breda, cirka 200 mm | cirka 10 | 4 till LED-listen, 2 till elektronikboxen, 1–2 dragavlastning, 2 för att låsa stolpfötterna mot handtagen |
@@ -159,21 +186,31 @@ OPENSCAD=/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD ./export.sh
 
 Hela monteringen står steg för steg i [monteringsguiden](../docs/ASSEMBLY.md). Här är en kort översikt.
 
-- **Stolpfot.** Tungan (120 mm bred, 3 mm tjock) ligger under formen och formens vikt håller den. Röret står 2 mm utanför formens kant. Greppet upptill stöder mot kantens utsida, och läppen går in under ombockningen, ovanför handtagets gångjärnshylsa. Fäll ner handtaget, lyft formens ände och skjut in foten vågrätt. Handtaget ska vara nedfällt så länge foten sitter på plats. Hålen i stödvingarna är till för ett buntband runt handtagets bygel, det hindrar foten från att glida ut.
-- **Lock.** Lägg vänster halva först (den med påfyllningshålet), sedan höger. Vänster halva har en kil som går in under höger halva, så skarven blir ljustät. Proppen och flottörhållaren ställs i de två mindre hålen. Hålen är lika, så du kan byta plats på dem.
+- **Stolpfot.** Tungan (120 mm bred, 3 mm tjock) ligger under formen och formens vikt håller den. Röret står 2 mm utanför formens kant. Greppet upptill stöder mot kantens utsida, och läppen går in under ombockningen, ovanför handtagets gångjärnshylsa. Fäll ner handtaget, lyft formens ände och skjut in foten vågrätt. Handtaget ska vara nedfällt så länge foten sitter på plats. Hålen i stödvingarna är till för ett buntband runt handtagets bygel, det hindrar foten från att glida ut. Buntbandet hamnar innanför sargen.
+- **Lock med sarg.** Sänk ner vänster halva först (den med påfyllningshålet), sedan höger. Stolpen och stolpfotens grepp hamnar i urtaget i kortsidan. Skivan vilar på formens kant och sargen hänger fritt, 2 mm över bänken. Vänster halva har en kil som går in under höger halva, så skarven blir ljustät. Proppen och flottörhållaren ställs i de två mindre hålen. Hålen är lika, så du kan byta plats på dem.
+- **Ta av en lockhalva.** Ta först ur de två krukorna som står på skarven. Lyft halvan rakt upp cirka 6 cm, för den ett par centimeter in mot mitten så att stolpen går ur urtaget, och lyft undan den. Halvan kan ställas på sin sarg, då hänger krukorna fritt.
 - **Flottörbrytare.** Skruvas fast i flottörhållarens tak med muttern på ovansidan. Hållaren är upphöjd 4 mm över locket, eftersom formen bara är cirka 51 mm djup i mitten. Den lyfts ur hålet när du vill prova brytaren.
-- **Nätkrukor.** Hänger i hålen med kragen mot lockets fasade kant. Botten hamnar cirka 19 mm över formens botten.
-- **Lampfäste.** Träs på rundstaven med klämringens slits utåt och dras åt med M4-skruven. Halvorna möts mitt över formen. LED-listen ligger i rännan med lysdioderna nedåt och binds fast med två buntband per halva. Kabeln går ut genom urtaget vid klämringen.
-- **Elektronikbox.** Bind fast lådan på rundstaven med två buntband genom hålen i botten, med kabeländen nedåt. Sätt den lågt, cirka 3 cm ovanför stolpfotens rör. Lampfästet kan inte passera lådan. Lägg kablarna i urtagen, fäst dem med ett buntband genom de yttre hålen och tryck på locket.
+- **Nätkrukor.** Hänger i hålen med den sneda kragen mot lockets fasade kant. Ovanför kragen fortsätter krukan i en rak kant som sticker upp 20 mm över locket. Botten hamnar cirka 19 mm över formens botten.
+- **Stolpe.** Skenan står 7 cm ner i stolpfotens rektangulära hål, med det långa måttet mot formen och den djupa kanalen in mot formen.
+- **Lampfäste.** Träs på skenan med klämringens slits utåt och dras åt med M4-skruven. Klämringen är rektangulär och klämmer mot skenans släta sidor, så fästet kan inte vrida sig. Halvorna möts mitt över formen. LED-listen ligger i rännan med lysdioderna nedåt och binds fast med två buntband per halva. Kabeln går ut genom urtaget vid klämringen och ner i skenans kanal.
+- **Kabelklämma.** En bygel som trycks på skenan från formens håll. Den hela sidan täcker kanalen och håller kabeln kvar.
+- **Elektronikbox.** Bind fast lådan mot stolpens utsida med två buntband genom hålen i botten, med kabeländen nedåt. Baksidan är plan och buntbanden går tätt intill skenans släta sidor. Sätt lådan lågt, cirka 3 cm ovanför stolpfotens rör. Lampfästet kan inte passera lådan. Lägg kablarna i urtagen, fäst dem med ett buntband genom de yttre hålen och tryck på locket.
 
 ## Kända svagheter i v0.1
 
 - Inget är provpassat. Provbiten visar om stolpfotens grepp och lockets hörn stämmer. Öppningens hörnradie är fortfarande en uppskattning.
+- Skenans korta yttermått (15,3 mm) är beräknat och inte mätt. Två beräkningar ur fotona ger 15,0 till 15,4 mm. Hålen är 15,8 mm breda, så en skena som är grövre än cirka 15,6 mm går troligen inte i. Skriv ut stolpringen först.
+- Skenan hålls bara av hålets passning i stolpfoten, det finns ingen låsskruv. Med 0,5 mm spel kan stolpens topp röra sig ett par millimeter. Lampfästena binder ihop de två stolparna upptill.
+- Kabelklämman för skenan är inte provad. Den ska knäppa fast över skenans kanter. Sitter den för löst eller för hårt: ändra måtten `ix` och `iy` i `cable_clip.scad`.
+- Sargen är inte provad. Den är ritad med 1,5 mm luft mot formens kant på långsidorna och beror på mått 1, 2 och 3 i tabellen. Hörnen ligger 21 mm utanför formens hörn, så formens hörnradie spelar ingen roll för sargen.
+- En lockhalva med sarg går inte att lyfta rakt av, eftersom stolpen står i urtaget. Den måste lyftas cirka 6 cm och föras in mot mitten. Två av krukorna står på skarven mellan halvorna och måste tas ur först.
+- Stolpfotens tunga sticker ut cirka 8 mm under sargen på varje kortsida, och röret syns i urtaget. Skriv ut stolpfötterna i samma färg som locket om du vill att det ska se ut som en enhet.
+- Höger lockhalva passerar knappt 5 mm från elektronikboxens baksida när den lyfts.
 - Formen står på bottnens ytterkant. Rutan mitt i botten är upphöjd invändigt, men hur mycket är inte mätt. Ritningen räknar med 1,5 mm. Det påverkar hur nära botten flottören kommer.
 - Flottörbrytaren (52 mm) hamnar med standardvärdena cirka 3,5 mm över formens botten. Mät brytaren och justera `float_drop` om marginalen blir för liten.
 - Rötter kan med tiden växa runt flottören. Det finns inget rotskydd runt den.
-- Formen går inte att lyfta rakt upp ur stativet, eftersom stolpfötternas läppar ligger mellan kanten och handtagens gångjärn. För att tömma formen lyfter man rundstavarna ur fötterna och drar ut fötterna åt sidorna. Med `hook_reach = 0` försvinner läppen och formen går att lyfta ur, men då hålls fötterna bara av formens tyngd.
-- Lampfästet kan inte passera elektronikboxen. Med boxen lågt på stolpen går lampan att sänka till cirka 13 cm över locket. Med 40 cm långa stavar når den som högst cirka 33 cm.
+- Formen går inte att lyfta rakt upp ur stativet, eftersom stolpfötternas läppar ligger mellan kanten och handtagens gångjärn. För att tömma formen lyfter man stolparna ur fötterna och drar ut fötterna åt sidorna. Med `hook_reach = 0` försvinner läppen och formen går att lyfta ur, men då hålls fötterna bara av formens tyngd.
+- Lampfästet kan inte passera elektronikboxen. Med boxen lågt på stolpen går lampan att sänka till cirka 13 cm över locket. Med 40 cm långa stolpar når den som högst cirka 33 cm.
 - Elektronikboxen är ritad för två Wago-klämmor. Kopplingsschemat använder fyra (två med tre poler, två med två poler). Det ska rymmas, men det är inte provat. Öka `box_end_margin` om det blir för trångt.
 - Nätkrukans slitsar är 4 mm breda. Löst substrat kan rinna ut i tanken om krukan inte kläs med fiberduk.
 - LED-listens tvärsnitt är okänt. Rännan är 26 mm bred invändigt och tar lister upp till 22 mm med buntband, eller bredare med tejp.
